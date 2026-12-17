@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIFEHUB | Your Digital World</title>
+
+    <meta name="description" content="LIFEHUB - Education, shopping, career, AI and digital services in one platform.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fc;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 75px;
+            padding: 15px 7%;
+            background: #10172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #45d5f4;
+        }
+
+        #navMenu {
+            display: flex;
+            gap: 30px;
+        }
+
+        #navMenu a {
+            color: #dce5f5;
+            font-size: 15px;
+        }
+
+        #navMenu a:hover {
+            color: #45d5f4;
+        }
+
+        .nav-button {
+            background: #45d5f4;
+            color: #10172a;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 590px;
+            padding: 85px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            color: white;
+            background:
+                radial-gradient(circle at 85% 30%, #28528b, transparent 35%),
+                linear-gradient(120deg, #10172a, #172e55);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #45d5f4;
+            border: 1px solid #397d9e;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 65px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #45d5f4;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #cbd5e5;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .primary-btn {
+            background: #45d5f4;
+            color: #10172a;
+        }
+
+        .primary-btn:hover {
+            background: #8beaff;
+        }
+
+        .secondary-btn {
+            color: white;
+            border: 1px solid #8b9ab6;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .hero-stats div {
+            border-left: 3px solid #45d5f4;
+            padding-left: 14px;
+        }
+
+        .hero-stats strong {
+            display: block;
+            color: #45d5f4;
+            font-size: 28px;
+        }
+
+        .hero-stats small {
+            color: #cbd5e5;
+        }
+
+        .hero-visual {
+            width: 330px;
+            height: 330px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #176b91, #45d5f4);
+            display: grid;
+            place-items: center;
+            position: relative;
+            box-shadow: 0 0 70px #45d5f455;
+        }
+
+        .visual-circle {
+            font-size: 120px;
+            color: white;
+            font-weight: 900;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            color: #172033;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px #0003;
+        }
+
+        .card-one {
+            top: 15px;
+            left: -30px;
+        }
+
+        .card-two {
+            right: -45px;
+            top: 130px;
+        }
+
+        .card-three {
+            bottom: 20px;
+            left: -25px;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 85px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading small {
+            color: #0789a9;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .section-heading h2 span {
+            color: #0789a9;
+        }
+
+        .section-heading p {
+            color: #647087;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            max-width: 550px;
+            display: flex;
+            gap: 10px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d4dbea;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #0789a9;
+        }
+
+        .search-box button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #172c50;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* SERVICE CARDS */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 28px;
+            border: 1px solid #e4eaf2;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px #1423460c;
+            transition: 0.25s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px #14234620;
+        }
+
+        .service-icon {
+            width: 62px;
+            height: 62px;
+            background: #e5f8fc;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #647087;
+            font-size: 14px;
+            min-height: 65px;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            color: #0789a9;
+            font-weight: 700;
+        }
+
+        .service-link:hover {
+            color: #172c50;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #647087;
+            padding: 25px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #eaf2fb;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        .about p {
+            color: #59677e;
+            font-size: 17px;
+        }
+
+        /* CTA */
+
+        .cta {
+            margin: 70px 7%;
+            padding: 60px 25px;
+            text-align: center;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #14294d, #176b91);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #d1e5f3;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10172a;
+            color: #c3ccdc;
+            text-align: center;
+            padding: 35px 7%;
+        }
+
+        footer p {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .hero-visual {
+                width: 250px;
+                height: 250px;
+            }
+
+            .visual-circle {
+                font-size: 90px;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            #navMenu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px 0;
+            }
+
+            #navMenu.show {
+                display: flex;
+            }
+
+            .nav-button {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 65px 6%;
+            }
+
+            .hero-visual {
+                align-self: center;
+                margin: 25px 30px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .section {
+                padding: 60px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            LIFE<span>HUB.</span>
+        </a>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+        <a href="register.html" class="nav-button">
+            Get Started
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tag">YOUR DIGITAL WORLD</span>
+
+                <h1>
+                    Everything You Need.<br>
+                    <span>One Platform.</span>
+                </h1>
+
+                <p>
+                    Welcome to LIFEHUB – your all-in-one digital platform
+                    for learning, shopping, career growth, AI tools,
+                    finance and essential digital services.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#services" class="primary-btn">
+                        Explore Services →
+                    </a>
+
+                    <a href="#about" class="secondary-btn">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>06+</strong>
+                        <small>Major Hubs</small>
+                    </div>
+
+                    <div>
+                        <strong>01</strong>
+                        <small>Platform</small>
+                    </div>
+
+                    <div>
+                        <strong>∞</strong>
+                        <small>Possibilities</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-circle">L</div>
+
+                <div class="floating-card card-one">
+                    🎓 Education
+                </div>
+
+                <div class="floating-card card-two">
+                    🤖 AI Assistant
+                </div>
+
+                <div class="floating-card card-three">
+                    💼 Career Growth
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services section" id="services">
+
+            <div class="section-heading">
+
+                <small>WHAT WE OFFER</small>
+
+                <h2>
+                    Explore Our <span>Digital Hubs</span>
+                </h2>
+
+                <p>
+                    Discover all your essential digital services
+                    in one place.
+                </p>
+
+            </div>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search for a service..."
+                >
+
+                <button id="searchButton">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="service-grid" id="serviceGrid">
+
+                <!-- EDUCATION -->
+                <article class="service-card">
+
+                    <div class="service-icon">🎓</div>
+
+                    <h3>Education Hub</h3>
+
+                    <p>
+                        Learn new skills, access notes, attend exams
+                        and track your learning progress.
+                    </p>
+
+                    <a href="education.html" class="service-link">
+                        Explore Education →
+                    </a>
+
+                </article>
+
+                <!-- SHOPPING -->
+                <article class="service-card">
+
+                    <div class="service-icon">🛍️</div>
+
+                    <h3>Shopping Hub</h3>
+
+                    <p>
+                        Explore products, compare specifications,
+                        manage your cart and place orders.
+                    </p>
+
+                    <a href="shopping.html" class="service-link">
+                        Explore Shopping →
+                    </a>
+
+                </article>
+
+                <!-- CAREER -->
+                <article class="service-card">
+
+                    <div class="service-icon">💼</div>
+
+                    <h3>Career Growth</h3>
+
+                    <p>
+                        Explore career resources, internship guidance,
+                        resume preparation and interview practice.
+                    </p>
+
+                    <a href="career.html" class="service-link">
+                        Explore Careers →
+                    </a>
+
+                </article>
+
+                <!-- AI -->
+                <article class="service-card">
+
+                    <div class="service-icon">🤖</div>
+
+                    <h3>AI Hub</h3>
+
+                    <p>
+                        Explore AI tools and prepare prompts
+                        for learning and project development.
+                    </p>
+
+                    <a href="ai.html" class="service-link">
+                        Explore AI Hub →
+                    </a>
+
+                </article>
+
+                <!-- FINANCE -->
+                <article class="service-card">
+
+                    <div class="service-icon">💰</div>
+
+                    <h3>Finance Hub</h3>
+
+                    <p>
+                        Record daily expenses, organize spending
+                        and track your expense history.
+                    </p>
+
+                    <a href="finance.html" class="service-link">
+                        Explore Finance →
+                    </a>
+
+                </article>
+
+                <!-- SERVICES -->
+                <article class="service-card">
+
+                    <div class="service-icon">🌐</div>
+
+                    <h3>Digital Services</h3>
+
+                    <p>
+                        Find useful platform services and
+                        access your LIFEHUB modules.
+                    </p>
+
+                    <a href="services.html" class="service-link">
+                        Explore Services →
+                    </a>
+
+                </article>
+
+                <!-- DASHBOARD -->
+                <article class="service-card">
+
+                    <div class="service-icon">📊</div>
+
+                    <h3>My Dashboard</h3>
+
+                    <p>
+                        Access your account and manage
+                        your LIFEHUB activities.
+                    </p>
+
+                    <a href="dashboard.html" class="service-link">
+                        Open Dashboard →
+                    </a>
+
+                </article>
+
+                <!-- ORDERS -->
+                <article class="service-card">
+
+                    <div class="service-icon">📦</div>
+
+                    <h3>My Orders</h3>
+
+                    <p>
+                        View your shopping orders and
+                        check their current status.
+                    </p>
+
+                    <a href="orders.html" class="service-link">
+                        View Orders →
+                    </a>
+
+                </article>
+
+                <!-- ACCOUNT -->
+                <article class="service-card">
+
+                    <div class="service-icon">👤</div>
+
+                    <h3>My Account</h3>
+
+                    <p>
+                        Create your LIFEHUB account
+                        or sign in to your existing account.
+                    </p>
+
+                    <a href="register.html" class="service-link">
+                        Create Account →
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p id="noResults" class="no-results" hidden>
+                No matching services found.
+            </p>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about section" id="about">
+
+            <div class="about-content">
+
+                <small>ABOUT LIFEHUB</small>
+
+                <h2>
+                    One Platform.<br>
+                    <span>Endless Possibilities.</span>
+                </h2>
+
+                <p>
+                    LIFEHUB brings multiple digital services together
+                    in one convenient platform. Our goal is to make
+                    learning, shopping and accessing digital services
+                    simpler through a user-friendly experience.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- GET STARTED -->
+        <section class="cta">
+
+            <h2>Start Your LIFEHUB Journey</h2>
+
+            <p>
+                Create your account and explore the available
+                digital services.
+            </p>
+
+            <a href="register.html" class="primary-btn">
+                Get Started →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="index.html" class="logo">
+            LIFE<span>HUB.</span>
+        </a>
+
+        <p>Your Digital World – Everything in One Platform.</p>
+
+        <p>© 2026 LIFEHUB. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- EXISTING PROJECT JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEHUB | Course Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 { color: #60a5fa; }
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.heading { margin-bottom: 25px; }
+
+.heading p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #0000000c;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 4px;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.edit {
+    background: #f59e0b;
+    color: white;
+}
+
+.delete {
+    background: #dc2626;
+    color: white;
+}
+
+.cancel {
+    background: #64748b;
+    color: white;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.toolbar input {
+    max-width: 350px;
+    margin: 0;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+}
+
+#message {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.back {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 16px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+@media(max-width: 600px) {
+    .panel { padding: 16px; }
+    header { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>⚡ LIFEHUB ADMIN</h2>
+    <nav>
+        <a href="admin.html">Dashboard</a>
+        <a href="dashboard.html">User Dashboard</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>🎓 Course Management</h1>
+        <p>Manage courses available on LIFEHUB.</p>
+    </div>
+
+    <div class="panel">
+        <h2 id="formTitle">Add New Course</h2>
+        <br>
+
+        <form id="courseForm">
+
+            <input type="hidden" id="courseId">
+
+            <label>Course Name</label>
+            <input id="courseName" required
+                   placeholder="Example: Python Programming">
+
+            <label>Category</label>
+            <select id="courseCategory" required>
+                <option value="">Select Category</option>
+                <option>Programming</option>
+                <option>Technology</option>
+                <option>Electronics</option>
+                <option>Data Science</option>
+                <option>Other</option>
+            </select>
+
+            <label>Instructor</label>
+            <input id="instructor" required
+                   placeholder="Instructor name">
+
+            <label>Course Description</label>
+            <textarea id="description" required
+                      placeholder="Enter course description"></textarea>
+
+            <button type="submit" class="primary" id="saveButton">
+                Add Course
+            </button>
+
+            <button type="button" class="cancel"
+                    id="cancelButton" hidden>
+                Cancel Edit
+            </button>
+
+        </form>
+    </div>
+
+    <div class="panel">
+
+        <div class="toolbar">
+            <h2>All Courses</h2>
+            <input type="search" id="searchInput"
+                   placeholder="Search courses...">
+        </div>
+
+        <p id="message"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Course</th>
+                        <th>Category</th>
+                        <th>Instructor</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="courseTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <a href="admin.html" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+const STORAGE_KEY = "lifehubAdminCourses";
+
+const defaultCourses = [
+    {
+        id: 1,
+        name: "Python Programming",
+        category: "Programming",
+        instructor: "LIFEHUB Academy",
+        description: "Learn Python from beginner to advanced."
+    },
+    {
+        id: 2,
+        name: "Cyber Security Basics",
+        category: "Technology",
+        instructor: "LIFEHUB Academy",
+        description: "Introduction to cyber security."
+    },
+    {
+        id: 3,
+        name: "Data Analytics",
+        category: "Data Science",
+        instructor: "LIFEHUB Academy",
+        description: "Learn data analysis concepts."
+    },
+    {
+        id: 4,
+        name: "Artificial Intelligence",
+        category: "Technology",
+        instructor: "LIFEHUB Academy",
+        description: "Explore AI fundamentals."
+    },
+    {
+        id: 5,
+        name: "JavaScript Development",
+        category: "Programming",
+        instructor: "LIFEHUB Academy",
+        description: "Learn modern JavaScript."
+    },
+    {
+        id: 6,
+        name: "Digital Electronics",
+        category: "Electronics",
+        instructor: "LIFEHUB Academy",
+        description: "Learn digital electronics fundamentals."
+    }
+];
+
+let courses = [];
+
+try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    courses = saved ? JSON.parse(saved) : defaultCourses;
+
+    if (!Array.isArray(courses)) {
+        courses = defaultCourses;
+    }
+} catch (error) {
+    courses = defaultCourses;
+}
+
+function saveCourses() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
+}
+
+function showCourses(list = courses) {
+
+    const table = document.getElementById("courseTable");
+    table.replaceChildren();
+
+    document.getElementById("message").textContent =
+        `Total courses: ${list.length}`;
+
+    if (list.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.textContent = "No courses found.";
+        row.appendChild(cell);
+        table.appendChild(row);
+        return;
+    }
+
+    list.forEach(course => {
+
+        const row = document.createElement("tr");
+
+        function addCell(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+        }
+
+        addCell(course.id);
+        addCell(course.name);
+        addCell(course.category);
+        addCell(course.instructor);
+
+        const actions = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.className = "edit";
+        editButton.addEventListener("click", () => editCourse(course.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete";
+        deleteButton.addEventListener("click", () => deleteCourse(course.id));
+
+        actions.append(editButton, deleteButton);
+        row.appendChild(actions);
+
+        table.appendChild(row);
+    });
+}
+
+document.getElementById("courseForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const id = document.getElementById("courseId").value;
+
+    const courseData = {
+        name: document.getElementById("courseName").value.trim(),
+        category: document.getElementById("courseCategory").value,
+        instructor: document.getElementById("instructor").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    if (id) {
+
+        const index = courses.findIndex(course => course.id === Number(id));
+
+        if (index !== -1) {
+            courses[index] = {
+                ...courses[index],
+                ...courseData
+            };
+        }
+
+        alert("Course updated successfully!");
+
+    } else {
+
+        const newId = courses.length
+            ? Math.max(...courses.map(course => Number(course.id) || 0)) + 1
+            : 1;
+
+        courses.push({
+            id: newId,
+            ...courseData
+        });
+
+        alert("Course added successfully!");
+    }
+
+    saveCourses();
+    resetForm();
+    showCourses();
+});
+
+function editCourse(id) {
+
+    const course = courses.find(item => item.id === id);
+
+    if (!course) return;
+
+    document.getElementById("courseId").value = course.id;
+    document.getElementById("courseName").value = course.name;
+    document.getElementById("courseCategory").value = course.category;
+    document.getElementById("instructor").value = course.instructor;
+    document.getElementById("description").value = course.description;
+
+    document.getElementById("formTitle").textContent = "Edit Course";
+    document.getElementById("saveButton").textContent = "Update Course";
+    document.getElementById("cancelButton").hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteCourse(id) {
+
+    const confirmed = confirm("Are you sure you want to delete this course?");
+
+    if (!confirmed) return;
+
+    courses = courses.filter(course => course.id !== id);
+
+    saveCourses();
+    showCourses();
+
+    alert("Course deleted successfully!");
+}
+
+function resetForm() {
+
+    document.getElementById("courseForm").reset();
+    document.getElementById("courseId").value = "";
+    document.getElementById("formTitle").textContent = "Add New Course";
+    document.getElementById("saveButton").textContent = "Add Course";
+    document.getElementById("cancelButton").hidden = true;
+}
+
+document.getElementById("cancelButton")
+.addEventListener("click", resetForm);
+
+document.getElementById("searchInput")
+.addEventListener("input", function() {
+
+    const search = this.value.toLowerCase().trim();
+
+    const filtered = courses.filter(course =>
+        course.name.toLowerCase().includes(search) ||
+        course.category.toLowerCase().includes(search) ||
+        course.instructor.toLowerCase().includes(search)
+    );
+
+    showCourses(filtered);
+});
+
+showCourses();
+</script>
+
+</body>
+</html>

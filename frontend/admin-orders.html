@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEHUB - Order Management</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f3f5f9;
+    color:#202b3c;
+}
+header{
+    background:#172554;
+    color:white;
+    padding:20px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+header a{color:white;text-decoration:none}
+main{max-width:1200px;margin:30px auto;padding:0 18px}
+h1{margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:25px}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:16px;
+    margin-bottom:25px;
+}
+.stat,.panel,.order{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 3px 12px #0000000b;
+}
+.stat p{color:#64748b;margin:0 0 12px}
+.stat h2{margin:0;font-size:27px}
+.panel{margin-bottom:20px}
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+select,button{
+    padding:10px 13px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    background:white;
+    cursor:pointer;
+}
+button.primary{
+    background:#2563eb;color:white;border:0;
+}
+.order{margin-bottom:16px}
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    border-bottom:1px solid #e2e8f0;
+    padding-bottom:14px;
+}
+.order h3{margin:0 0 7px}
+.muted{color:#64748b;font-size:14px}
+.details{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:15px;
+    padding:15px 0;
+}
+.details p{margin:6px 0;font-size:14px}
+.items{
+    border-top:1px solid #e2e8f0;
+    padding-top:12px;
+}
+.item{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:7px 0;
+    font-size:14px;
+}
+.bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    border-top:1px solid #e2e8f0;
+    padding-top:15px;
+}
+.total{font-size:20px;font-weight:bold}
+.status{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:20px;
+    background:#e0e7ff;
+    color:#3730a3;
+    font-size:12px;
+    font-weight:bold;
+}
+.message{
+    background:#fff7ed;
+    color:#9a3412;
+    padding:14px;
+    border-radius:8px;
+    margin:15px 0;
+}
+.empty{text-align:center;padding:35px;color:#64748b}
+@media(max-width:600px){
+    header{padding:16px}
+    .order{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>📦 LIFEHUB Admin</h2>
+    <a href="admin.html">← Back to Dashboard</a>
+</header>
+
+<main>
+    <h1>Order Management</h1>
+    <p class="subtitle">View customer orders and manage delivery status.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <p>Total Orders</p>
+            <h2 id="totalOrders">0</h2>
+        </div>
+        <div class="stat">
+            <p>Pending Orders</p>
+            <h2 id="pendingOrders">0</h2>
+        </div>
+        <div class="stat">
+            <p>Delivered Orders</p>
+            <h2 id="deliveredOrders">0</h2>
+        </div>
+        <div class="stat">
+            <p>Total Order Value</p>
+            <h2 id="totalValue">₹0</h2>
+        </div>
+    </div>
+
+    <section class="panel">
+        <div class="toolbar">
+            <h3>All Customer Orders</h3>
+            <div>
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+                <button class="primary" onclick="loadOrders()">Refresh</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="message"></div>
+    <div id="ordersList">
+        <div class="empty">Loading customer orders...</div>
+    </div>
+</main>
+
+<script>
+const API = "http://127.0.0.1:5000/api";
+
+let allOrders = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function showMessage(text) {
+    document.getElementById("message").innerHTML =
+        `<div class="message">${escapeHTML(text)}</div>`;
+}
+
+function clearMessage() {
+    document.getElementById("message").innerHTML = "";
+}
+
+async function loadOrders() {
+    const container = document.getElementById("ordersList");
+    container.innerHTML = '<div class="empty">Loading customer orders...</div>';
+    clearMessage();
+
+    try {
+        // Verify admin login
+        const userResponse = await fetch(`${API}/me`, {
+            credentials: "include"
+        });
+
+        if (!userResponse.ok) {
+            showMessage("Please log in before opening order management.");
+            container.innerHTML = "";
+            return;
+        }
+
+        const user = await userResponse.json();
+
+        if (user.role !== "admin") {
+            showMessage("Admin access required. Please log in with an admin account.");
+            container.innerHTML = "";
+            return;
+        }
+
+        // Get orders from SQLite database
+        const response = await fetch(`${API}/admin/orders`, {
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Could not load orders.");
+        }
+
+        allOrders = data.orders || [];
+
+        updateStatistics();
+        renderOrders();
+
+    } catch (error) {
+        container.innerHTML = "";
+        showMessage(error.message || "Unable to connect to the backend.");
+    }
+}
+
+function updateStatistics() {
+    const total = allOrders.length;
+
+    const pending = allOrders.filter(
+        order => order.status === "Pending"
+    ).length;
+
+    const delivered = allOrders.filter(
+        order => order.status === "Delivered"
+    ).length;
+
+    const value = allOrders.reduce(
+        (sum, order) => sum + Number(order.total || 0), 0
+    );
+
+    document.getElementById("totalOrders").textContent = total;
+    document.getElementById("pendingOrders").textContent = pending;
+    document.getElementById("deliveredOrders").textContent = delivered;
+    document.getElementById("totalValue").textContent = money(value);
+}
+
+function renderOrders() {
+    const container = document.getElementById("ordersList");
+    const filter = document.getElementById("statusFilter").value;
+
+    const filtered = filter === "All"
+        ? allOrders
+        : allOrders.filter(order => order.status === filter);
+
+    if (filtered.length === 0) {
+        container.innerHTML = '<div class="panel empty">No orders found.</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(order => {
+        const customer = order.customer || {};
+        const items = Array.isArray(order.items) ? order.items : [];
+
+        const itemHTML = items.map(item => {
+            const name = item.name || item.title || item.productName || "Product";
+            const quantity = Number(item.quantity || item.qty || 1);
+            const price = Number(item.price || item.unitPrice || 0);
+
+            return `
+                <div class="item">
+                    <span>${escapeHTML(name)} × ${quantity}</span>
+                    <strong>${money(price * quantity)}</strong>
+                </div>
+            `;
+        }).join("");
+
+        const orderId = escapeHTML(order.order_id || order.orderId || "");
+        const status = order.status || "Pending";
+
+        return `
+            <article class="order">
+                <div class="order-top">
+                    <div>
+                        <h3>Order #${orderId}</h3>
+                        <div class="muted">
+                            ${escapeHTML(order.created_at || "Date unavailable")}
+                        </div>
+                    </div>
+                    <span class="status">${escapeHTML(status)}</span>
+                </div>
+
+                <div class="details">
+                    <div>
+                        <strong>Customer Information</strong>
+                        <p>${escapeHTML(customer.name || order.customer_name || "N/A")}</p>
+                        <p>Phone: ${escapeHTML(customer.phone || order.phone || "N/A")}</p>
+                        <p>Email: ${escapeHTML(customer.email || order.email || "N/A")}</p>
+                    </div>
+
+                    <div>
+                        <strong>Delivery Address</strong>
+                        <p>${escapeHTML(customer.address || order.address || "N/A")}</p>
+                        <p>
+                            ${escapeHTML(customer.city || order.city || "")},
+                            ${escapeHTML(customer.state || order.state || "")}
+                        </p>
+                        <p>PIN: ${escapeHTML(customer.pinCode || order.pin_code || "N/A")}</p>
+                    </div>
+
+                    <div>
+                        <strong>Payment Information</strong>
+                        <p>Method: ${escapeHTML(order.payment_method || "N/A")}</p>
+                        <p>Payment Status: ${escapeHTML(order.payment_status || "Not verified")}</p>
+                    </div>
+                </div>
+
+                <div class="items">
+                    <strong>Ordered Products</strong>
+                    ${itemHTML || '<p class="muted">No product details available.</p>'}
+                </div>
+
+                <div class="bottom">
+                    <div class="total">Total: ${money(order.total)}</div>
+
+                    <div>
+                        <label for="status-${orderId}">Update Status: </label>
+                        <select
+                            id="status-${orderId}"
+                            onchange="updateStatus('${orderId}', this.value)"
+                        >
+                            ${["Pending","Processing","Shipped","Delivered","Cancelled"]
+                                .map(value => `
+                                    <option value="${value}"
+                                        ${status === value ? "selected" : ""}>
+                                        ${value}
+                                    </option>
+                                `).join("")}
+                        </select>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+async function updateStatus(orderId, status) {
+    clearMessage();
+
+    try {
+        const response = await fetch(
+            `${API}/admin/orders/${encodeURIComponent(orderId)}/status`,
+            {
+                method: "PUT",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ status })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Status update failed.");
+        }
+
+        showMessage("Order status updated successfully!");
+        await loadOrders();
+
+    } catch (error) {
+        showMessage(error.message || "Could not update order status.");
+        await loadOrders();
+    }
+}
+
+document.getElementById("statusFilter")
+    .addEventListener("change", renderOrders);
+
+loadOrders();
+</script>
+
+</body>
+</html>

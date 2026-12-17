@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEHUB | Internship Search</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.internship-page {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+.hero {
+    background: linear-gradient(135deg,#172554,#4338ca);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+.stats,.filters,.internship-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+}
+.stat,.filter-panel,.internship-card {
+    background: var(--card-bg,#fff);
+    border: 1px solid var(--border-color,#ddd);
+    border-radius: 12px;
+    padding: 18px;
+}
+.stat h2 { margin: 5px 0; }
+.filter-panel { margin: 25px 0; }
+.filters { margin-top: 15px; }
+.filters input,.filters select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.internship-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.internship-card h3 { margin: 0; }
+.internship-card p { margin: 3px 0; }
+.tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+.card-actions button,.card-actions a {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 13px;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+.card-actions .save { background: #0f766e; }
+.card-actions .track { background: #475569; }
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 25px 0 15px;
+}
+.tabs button {
+    border: 1px solid #aaa;
+    background: transparent;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.tabs button.active {
+    background: #4338ca;
+    color: white;
+}
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+}
+#message { margin: 12px 0; }
+@media(max-width:600px) {
+    .internship-page { padding: 12px; }
+    .hero { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <a href="dashboard.html">LIFEHUB</a>
+    <a href="career.html">Career Hub</a>
+</nav>
+</header>
+
+<main class="internship-page">
+
+<section class="hero">
+    <h1>Internship Search Hub</h1>
+    <p>Explore opportunities, discover new skills and manage your applications in one place.</p>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <p>Available Opportunities</p>
+        <h2 id="totalCount">0</h2>
+    </div>
+    <div class="stat">
+        <p>Saved Internships</p>
+        <h2 id="savedCount">0</h2>
+    </div>
+    <div class="stat">
+        <p>Applied</p>
+        <h2 id="appliedCount">0</h2>
+    </div>
+</section>
+
+<section class="filter-panel">
+    <h2>Find Your Internship</h2>
+
+    <div class="filters">
+        <input id="searchInput" type="search"
+            placeholder="Search title, company or skills...">
+
+        <select id="domainFilter">
+            <option value="All">All Domains</option>
+            <option>Web Development</option>
+            <option>Python</option>
+            <option>Embedded Systems</option>
+            <option>IoT</option>
+            <option>Electronics</option>
+            <option>Data Science</option>
+        </select>
+
+        <select id="modeFilter">
+            <option value="All">All Work Modes</option>
+            <option>Remote</option>
+            <option>On-site</option>
+            <option>Hybrid</option>
+        </select>
+    </div>
+</section>
+
+<div class="tabs">
+    <button class="active" data-tab="all">All Opportunities</button>
+    <button data-tab="saved">Saved</button>
+    <button data-tab="applied">Applied</button>
+</div>
+
+<p id="message" role="status"></p>
+
+<section id="internshipGrid" class="internship-grid"></section>
+
+<section class="filter-panel">
+    <h2>Application Tracker</h2>
+    <p>Update the status of internships you have applied for.</p>
+    <div id="applicationList"></div>
+</section>
+
+<section class="filter-panel">
+    <h2>Trusted Internship Platforms</h2>
+    <p>Explore more opportunities through these external platforms.</p>
+    <ul>
+        <li><a href="https://internshala.com/" target="_blank" rel="noopener noreferrer">Internshala</a></li>
+        <li><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">LinkedIn Jobs</a></li>
+        <li><a href="https://www.naukri.com/" target="_blank" rel="noopener noreferrer">Naukri</a></li>
+        <li><a href="https://www.indeed.com/" target="_blank" rel="noopener noreferrer">Indeed</a></li>
+        <li><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">National Career Service</a></li>
+    </ul>
+</section>
+
+</main>
+
+<script>
+const opportunities = [
+    {
+        id:1,title:"Frontend Development Intern",
+        company:"Example Technology",
+        domain:"Web Development",
+        mode:"Remote",
+        duration:"2–3 Months",
+        skills:"HTML, CSS, JavaScript",
+        eligibility:"Students with basic web development knowledge.",
+        link:"https://internshala.com/"
+    },
+    {
+        id:2,title:"Python Developer Intern",
+        company:"Example Software",
+        domain:"Python",
+        mode:"Hybrid",
+        duration:"3 Months",
+        skills:"Python, OOP, SQL",
+        eligibility:"Students familiar with Python fundamentals.",
+        link:"https://www.linkedin.com/jobs/"
+    },
+    {
+        id:3,title:"Embedded Systems Intern",
+        company:"Example Electronics",
+        domain:"Embedded Systems",
+        mode:"On-site",
+        duration:"3–6 Months",
+        skills:"C, Microcontrollers, Arduino",
+        eligibility:"ECE or related engineering students.",
+        link:"https://internshala.com/"
+    },
+    {
+        id:4,title:"IoT Development Intern",
+        company:"Example Innovation",
+        domain:"IoT",
+        mode:"Hybrid",
+        duration:"3 Months",
+        skills:"ESP32, Sensors, MQTT",
+        eligibility:"Students interested in IoT projects.",
+        link:"https://www.linkedin.com/jobs/"
+    },
+    {
+        id:5,title:"Electronics Design Intern",
+        company:"Example Circuits",
+        domain:"Electronics",
+        mode:"On-site",
+        duration:"2–4 Months",
+        skills:"PCB Design, KiCad, Electronics",
+        eligibility:"ECE students with basic circuit knowledge.",
+        link:"https://internshala.com/"
+    },
+    {
+        id:6,title:"Data Science Intern",
+        company:"Example Analytics",
+        domain:"Data Science",
+        mode:"Remote",
+        duration:"3 Months",
+        skills:"Python, Data Analysis",
+        eligibility:"Students interested in data analysis.",
+        link:"https://www.linkedin.com/jobs/"
+    }
+];
+
+const STORAGE_KEY = "lifehubInternshipTracker";
+
+let tracker = {};
+try {
+    tracker = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (!tracker || typeof tracker !== "object" || Array.isArray(tracker)) {
+        tracker = {};
+    }
+} catch {
+    tracker = {};
+}
+
+let activeTab = "all";
+
+function getStatus(id) {
+    return tracker[id]?.status || "Not Applied";
+}
+
+function isSaved(id) {
+    return tracker[id]?.saved === true;
+}
+
+function saveTracker() {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(tracker));
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g,char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",
+        '"':"&quot;","'":"&#39;"
+    })[char]);
+}
+
+function render() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const domain = document.getElementById("domainFilter").value;
+    const mode = document.getElementById("modeFilter").value;
+
+    document.getElementById("totalCount").textContent = opportunities.length;
+    document.getElementById("savedCount").textContent =
+        opportunities.filter(item => isSaved(item.id)).length;
+    document.getElementById("appliedCount").textContent =
+        opportunities.filter(item => getStatus(item.id) !== "Not Applied").length;
+
+    let filtered = opportunities.filter(item => {
+        const matchesSearch = [
+            item.title,item.company,item.skills,item.domain
+        ].join(" ").toLowerCase().includes(search);
+
+        const matchesDomain = domain === "All" || item.domain === domain;
+        const matchesMode = mode === "All" || item.mode === mode;
+        const matchesTab =
+            activeTab === "all" ||
+            (activeTab === "saved" && isSaved(item.id)) ||
+            (activeTab === "applied" && getStatus(item.id) !== "Not Applied");
+
+        return matchesSearch && matchesDomain && matchesMode && matchesTab;
+    });
+
+    const grid = document.getElementById("internshipGrid");
+
+    if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No matching opportunities found.</div>';
+    } else {
+        grid.innerHTML = filtered.map(item => `
+            <article class="internship-card">
+                <h3>${escapeHTML(item.title)}</h3>
+                <strong>${escapeHTML(item.company)}</strong>
+                <p>
+                    <span class="tag">${escapeHTML(item.domain)}</span>
+                    <span class="tag">${escapeHTML(item.mode)}</span>
+                </p>
+                <p><strong>Duration:</strong> ${escapeHTML(item.duration)}</p>
+                <p><strong>Skills:</strong> ${escapeHTML(item.skills)}</p>
+                <p><strong>Eligibility:</strong> ${escapeHTML(item.eligibility)}</p>
+                <p><strong>Status:</strong> ${escapeHTML(getStatus(item.id))}</p>
+                <div class="card-actions">
+                    <a href="${escapeHTML(item.link)}"
+                       target="_blank" rel="noopener noreferrer">Explore / Apply</a>
+                    <button class="save" onclick="toggleSave(${item.id})">
+                        ${isSaved(item.id) ? "Unsave" : "Save"}
+                    </button>
+                    <button class="track" onclick="markApplied(${item.id})">
+                        Mark Applied
+                    </button>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    renderApplications();
+}
+
+function toggleSave(id) {
+    if (!tracker[id]) tracker[id] = {saved:false,status:"Not Applied"};
+    tracker[id].saved = !tracker[id].saved;
+    saveTracker();
+    render();
+}
+
+function markApplied(id) {
+    if (!tracker[id]) tracker[id] = {saved:false,status:"Not Applied"};
+    tracker[id].status = "Applied";
+    saveTracker();
+    document.getElementById("message").textContent =
+        "Application marked as Applied.";
+    render();
+}
+
+function updateStatus(id,value) {
+    if (!tracker[id]) tracker[id] = {saved:false,status:"Not Applied"};
+    tracker[id].status = value;
+    saveTracker();
+    render();
+}
+
+function renderApplications() {
+    const applied = opportunities.filter(
+        item => getStatus(item.id) !== "Not Applied"
+    );
+
+    const container = document.getElementById("applicationList");
+
+    if (!applied.length) {
+        container.innerHTML = "<p>No applications tracked yet.</p>";
+        return;
+    }
+
+    container.innerHTML = applied.map(item => `
+        <div style="padding:12px 0;border-bottom:1px solid #ddd;">
+            <strong>${escapeHTML(item.title)}</strong>
+            <p>${escapeHTML(item.company)}</p>
+            <select onchange="updateStatus(${item.id},this.value)">
+                ${["Applied","Interview","Selected","Rejected"].map(status =>
+                    `<option value="${status}" ${getStatus(item.id)===status?"selected":""}>${status}</option>`
+                ).join("")}
+                <option value="Not Applied">Not Applied</option>
+            </select>
+        </div>
+    `).join("");
+}
+
+document.querySelectorAll(".tabs button").forEach(button => {
+    button.addEventListener("click",() => {
+        document.querySelectorAll(".tabs button").forEach(b =>
+            b.classList.remove("active")
+        );
+        button.classList.add("active");
+        activeTab = button.dataset.tab;
+        render();
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("domainFilter").addEventListener("change",render);
+document.getElementById("modeFilter").addEventListener("change",render);
+
+render();
+</script>
+
+</body>
+</html>

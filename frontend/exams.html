@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEHUB - Online Exams</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { color: #38bdf8; }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .back {
+            background: #2563eb;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .hero p {
+            color: #a9b8ce;
+            margin-top: 10px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: auto;
+            padding-bottom: 50px;
+        }
+
+        .panel {
+            background: #17243a;
+            border: 1px solid #293c59;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            margin: 15px 0;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #3a4e6c;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #0284c7; }
+
+        button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        #examArea, #resultArea { display: none; }
+
+        .exam-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 25px;
+            color: #38bdf8;
+            flex-wrap: wrap;
+        }
+
+        .question {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            background: #243550;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .option:hover { background: #304765; }
+
+        .option input { margin-right: 10px; }
+
+        .submit-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        #resultArea {
+            text-align: center;
+        }
+
+        #resultArea h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        #resultArea p {
+            margin: 12px;
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #111c32;
+            color: #9caec5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>LIFEHUB EDUCATION</h2>
+    <a href="education.html" class="back">Back</a>
+</header>
+
+<section class="hero">
+    <h1>💻 Online Examination</h1>
+    <p>Test your knowledge and check your performance.</p>
+</section>
+
+<main class="container">
+
+    <section class="panel" id="selectionArea">
+        <h2>Select Your Subject</h2>
+
+        <select id="subjectSelect">
+            <option value="iot">Internet of Things</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python Programming</option>
+            <option value="digital">Digital Electronics</option>
+        </select>
+
+        <p>Number of Questions: 10</p>
+        <p>Time Limit: 10 Minutes</p>
+        <p>Each correct answer: 1 Mark</p>
+
+        <br>
+        <button id="startBtn">Start Examination</button>
+    </section>
+
+    <section class="panel" id="examArea">
+
+        <div class="exam-info">
+            <span id="questionNumber">Question 1</span>
+            <span id="timer">Time: 10:00</span>
+        </div>
+
+        <h3 class="question" id="questionText"></h3>
+
+        <div id="optionsArea"></div>
+
+        <button class="submit-btn" id="nextBtn">Next Question</button>
+
+    </section>
+
+    <section class="panel" id="resultArea">
+        <h2>🏆 Examination Completed!</h2>
+
+        <p id="subjectResult"></p>
+        <p id="scoreResult"></p>
+        <p id="percentageResult"></p>
+
+        <button id="retryBtn">Take Another Exam</button>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 LIFEHUB Education. All Rights Reserved.
+</footer>
+
+<script src="exams.js"></script>
+
+</body>
+</html>

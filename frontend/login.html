@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEHUB - Login</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            background: #080f20;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #111c32;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 15px;
+            border: 1px solid #334563;
+        }
+
+        h1 { text-align: center; color: #38bdf8; }
+        p { text-align: center; color: #a5b4cc; }
+
+        label { display: block; margin-top: 20px; }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            background: #080f20;
+            color: white;
+            border: 1px solid #334563;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #0284c7;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #0369a1; }
+
+        #message { margin-top: 18px; }
+
+        a { color: #38bdf8; text-decoration: none; }
+
+        .links { margin-top: 20px; text-align: center; line-height: 2; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>LIFEHUB</h1>
+    <p>Welcome back! Login to continue.</p>
+
+    <form id="loginForm">
+
+        <label>Email Address</label>
+        <input type="email" id="email" required
+               placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" id="password" required
+               placeholder="Enter your password">
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <div class="links">
+        Don't have an account?
+        <a href="register.html">Register</a>
+        <br>
+        <a href="index.html">Back to Home</a>
+    </div>
+
+</div>
+
+<script src="./login.js"></script>
+</body>
+</html>

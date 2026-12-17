@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEHUB - Learning Progress</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { color: #38bdf8; }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .back {
+            background: #2563eb;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .hero p {
+            color: #a9b8ce;
+            margin-top: 10px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding-bottom: 50px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #293c59;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            color: #a9b8ce;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .progress-section {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #293c59;
+        }
+
+        .progress-section h2 {
+            color: #38bdf8;
+            margin-bottom: 25px;
+        }
+
+        .course {
+            margin-bottom: 25px;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .course-info span:last-child {
+            color: #38bdf8;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #334155;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #0ea5e9;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .update-btn {
+            margin-top: 12px;
+            padding: 8px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #0284c7;
+        }
+
+        .empty {
+            color: #a9b8ce;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #111c32;
+            color: #9caec5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>LIFEHUB EDUCATION</h2>
+    <a href="education.html" class="back">Back</a>
+</header>
+
+<section class="hero">
+    <h1>📊 Learning Progress</h1>
+    <p>Track your learning journey and course completion.</p>
+</section>
+
+<main class="container">
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <h3>Enrolled Courses</h3>
+            <p id="totalCourses">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Completed Courses</h3>
+            <p id="completedCourses">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Overall Progress</h3>
+            <p id="overallProgress">0%</p>
+        </div>
+
+    </section>
+
+    <section class="progress-section">
+        <h2>My Course Progress</h2>
+        <div id="courseProgress">
+            <p class="empty">Loading your courses...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 LIFEHUB Education. All Rights Reserved.
+</footer>
+
+<script src="progress.js"></script>
+
+</body>
+</html>

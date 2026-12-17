@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEHUB STORE - Online Shopping</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f3f6;
+            color: #212121;
+        }
+
+        /* HEADER */
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 7px 0 0 7px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 12px 18px;
+            border: none;
+            background: #fbbf24;
+            cursor: pointer;
+            border-radius: 0 7px 7px 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-actions a,
+        .header-actions button {
+            color: white;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px #00000010;
+        }
+
+        nav a {
+            color: #172b4d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* HERO */
+        .hero {
+            margin: 20px auto;
+            width: 94%;
+            min-height: 270px;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #10254b, #2563eb);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 7%;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            background: #fbbf24;
+            color: #172b4d;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero-art {
+            font-size: 110px;
+        }
+
+        /* MAIN */
+        .container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 25px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            gap: 12px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .category-item {
+            cursor: pointer;
+            padding: 15px 5px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .category-item:hover {
+            background: #eff6ff;
+            transform: translateY(-4px);
+        }
+
+        .category-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .category-item p {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            padding: 12px;
+            border: 1px solid #d5dce8;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .toolbar select {
+            min-width: 150px;
+        }
+
+        .cart-button {
+            background: #172b4d;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #00000015;
+        }
+
+        .product-image {
+            height: 200px;
+            background: #f8fafc;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            margin: 8px 0;
+        }
+
+        .brand {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .rating {
+            color: #d99000;
+            margin: 10px 0;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .category {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 12px;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            color: #15803d;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #172b4d;
+            color: white;
+            padding: 40px 6%;
+            margin-top: 35px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+
+        footer h3 {
+            color: #38bdf8;
+            margin-bottom: 14px;
+        }
+
+        footer p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #40516e;
+            margin-top: 25px;
+            padding-top: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .hero {
+                padding: 30px 7%;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero-art {
+                font-size: 65px;
+            }
+
+            nav {
+                gap: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LIFEHUB STORE</div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products and brands..."
+        >
+        <button onclick="document.getElementById('searchInput').focus()">
+            🔍
+        </button>
+    </div>
+
+    <div class="header-actions">
+        <a href="dashboard.html">Dashboard</a>
+        <button onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="cart.html">My Cart</a>
+    <a href="orders.html">My Orders</a>
+    <a href="dashboard.html">Account</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Big Shopping. Better Experience.</h1>
+        <p>
+            Discover electronics, fashion, accessories and more.
+            Explore your favourite products at LIFEHUB STORE.
+        </p>
+        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Shop Now →
+        </button>
+    </div>
+
+    <div class="hero-art">🛍️</div>
+</section>
+
+<main class="container">
+
+    <section class="section" id="categories">
+        <div class="section-title">
+            <h2>Shop By Category</h2>
+        </div>
+
+        <div class="categories">
+
+            <div class="category-item" onclick="selectCategory('Electronics')">
+                <div class="category-icon">💻</div>
+                <p>Electronics</p>
+            </div>
+
+            <div class="category-item" onclick="selectCategory('Accessories')">
+                <div class="category-icon">🎧</div>
+                <p>Accessories</p>
+            </div>
+
+            <div class="category-item" onclick="selectCategory('Fashion')">
+                <div class="category-icon">👕</div>
+                <p>Fashion</p>
+            </div>
+
+            <div class="category-item" onclick="selectCategory('Home')">
+                <div class="category-icon">🏠</div>
+                <p>Home</p>
+            </div>
+
+            <div class="category-item" onclick="selectCategory('Stationery')">
+                <div class="category-icon">📚</div>
+                <p>Stationery</p>
+            </div>
+
+            <div class="category-item" onclick="selectCategory('Beauty')">
+                <div class="category-icon">✨</div>
+                <p>Beauty</p>
+            </div>
+
+            <div class="category-item" onclick="selectCategory('Sports')">
+                <div class="category-icon">⚽</div>
+                <p>Sports</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="products">
+
+        <div class="section-title">
+            <h2>Explore Products</h2>
+            <span id="productCount">Products</span>
+        </div>
+
+        <div class="toolbar">
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search products..."
+                oninput="syncSearch(this.value)"
+            >
+
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home">Home</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Sports">Sports</option>
+            </select>
+
+            <button class="cart-button" onclick="openCart()">
+                🛒 View Cart
+            </button>
+        </div>
+
+        <p class="message" id="message"></p>
+
+        <div class="products" id="productList"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>LIFEHUB STORE</h3>
+            <p>Your destination for convenient online shopping.</p>
+        </div>
+
+        <div>
+            <h3>Shopping</h3>
+            <p>Products</p>
+            <p>Categories</p>
+            <p>My Cart</p>
+        </div>
+
+        <div>
+            <h3>Customer Services</h3>
+            <p>My Orders</p>
+            <p>Help Centre</p>
+            <p>Contact Us</p>
+        </div>
+
+        <div>
+            <h3>Account</h3>
+            <p>My Dashboard</p>
+            <p>My Wishlist</p>
+            <p>My Profile</p>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 LIFEHUB STORE. All rights reserved.
+    </div>
+</footer>
+
+<script src="shopping.js"></script>
+
+<script>
+    function selectCategory(category) {
+        document.getElementById("categoryFilter").value = category;
+        document.getElementById("categoryFilter").dispatchEvent(
+            new Event("change")
+        );
+        document.getElementById("products").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function syncSearch(value) {
+        document.getElementById("searchInput").value = value;
+        document.getElementById("searchInput").dispatchEvent(
+            new Event("input")
+        );
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | LIFEHUB</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 14px;
+            text-align: center;
+            width: min(90%, 500px);
+            box-shadow: 0 5px 25px #00000012;
+        }
+        .check {
+            font-size: 65px;
+            color: #16a34a;
+        }
+        h1 { color: #16a34a; }
+        p { color: #555; line-height: 1.7; }
+        .order-id {
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            background: #1769e0;
+            color: white;
+        }
+        a.secondary { background: #222; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="check">✓</div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for shopping with LIFEHUB.</p>
+
+        <div class="order-id" id="orderId">
+            Loading order details...
+        </div>
+
+        <p id="orderTotal"></p>
+
+        <a href="orders.html">View My Orders</a>
+        <a href="shopping.html" class="secondary">Continue Shopping</a>
+    </div>
+
+    <script>
+        const order = JSON.parse(
+            localStorage.getItem("lifehubLatestOrder") || "null"
+        );
+
+        if (order) {
+            document.getElementById("orderId").textContent =
+                "Order ID: " + order.orderId;
+
+            document.getElementById("orderTotal").textContent =
+                "Total Amount: ₹" +
+                Number(order.total).toLocaleString("en-IN");
+        } else {
+            document.getElementById("orderId").textContent =
+                "No recent order found.";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+.empty-orders,
+.order-card {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.empty-orders {
+    text-align: center;
+}
+
+.empty-orders a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 20px;
+    background: #3157d5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.order-header,
+.order-footer,
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+}
+
+.order-products {
+    background: #f5f7fb;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.status {
+    color: #3157d5;
+    font-weight: bold;
+}
+
+.order-footer {
+    border-top: 1px solid #ddd;
+    margin-top: 12px;
+}

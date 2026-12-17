@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | LIFEHUB</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f3f6;
+            color: #212121;
+        }
+
+        header {
+            background: #172337;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #ffd814;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .gallery {
+            text-align: center;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 380px;
+            object-fit: contain;
+            background: #f8f8f8;
+            border-radius: 10px;
+        }
+
+        .gallery-controls {
+            margin: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 18px;
+            font-weight: bold;
+        }
+
+        .gallery-controls button {
+            background: #172337;
+            color: white;
+        }
+
+        .product-info h1 {
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .rating {
+            color: #16833c;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .stock {
+            color: #16833c;
+            margin-bottom: 20px;
+        }
+
+        .cart-btn {
+            background: #ff9f00;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .buy-btn {
+            background: #fb641b;
+            color: white;
+        }
+
+        .specifications {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .specifications h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        td:first-child {
+            width: 35%;
+            color: #666;
+        }
+
+        .description {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: green;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 15px;
+            }
+
+            .specifications, .description {
+                margin: 15px;
+            }
+
+            .main-image {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>LIFEHUB STORE</h2>
+    <a href="shopping.html">← Continue Shopping</a>
+</header>
+
+<div class="container">
+
+    <div class="gallery">
+        <img id="mainImage" class="main-image" src="" alt="Product image">
+
+        <p style="margin-top:12px;color:#666;">
+            Product image preview
+        </p>
+
+        <div class="gallery-controls">
+            <button onclick="previousImage()">❮ Previous</button>
+            <button onclick="nextImage()">Next ❯</button>
+        </div>
+
+        <p id="imageCounter"></p>
+    </div>
+
+    <div class="product-info">
+
+        <p id="brand"></p>
+
+        <h1 id="productName">Loading product...</h1>
+
+        <p class="rating" id="rating"></p>
+
+        <div class="price" id="price"></div>
+
+        <p class="stock">✓ Available in demo catalogue</p>
+
+        <p id="model"></p>
+
+        <br>
+
+        <button class="cart-btn" onclick="addProductToCart()">
+            Add to Cart
+        </button>
+
+        <button class="buy-btn" onclick="addProductToCart()">
+            Buy Now
+        </button>
+
+        <p class="message" id="message"></p>
+
+    </div>
+
+</div>
+
+<div class="specifications">
+
+    <h2>Product Specifications</h2>
+
+    <table>
+        <tbody id="specificationTable"></tbody>
+    </table>
+
+</div>
+
+<div class="description">
+
+    <h2>Product Information</h2>
+
+    <p id="description"></p>
+
+    <br>
+
+    <p>
+        <strong>Warranty:</strong> 1 Year (Demo information)
+    </p>
+
+    <p>
+        <strong>Delivery:</strong> Delivery information is not configured yet.
+    </p>
+
+</div>
+
+<script src="product.js"></script>
+
+</body>
+</html>

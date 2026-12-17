@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEHUB | Career Growth</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .career-page {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .career-hero {
+            background: linear-gradient(120deg, #10172a, #176b91);
+            color: white;
+            padding: 48px;
+            border-radius: 18px;
+        }
+
+        .career-hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin: 12px 0;
+        }
+
+        .career-hero p {
+            max-width: 700px;
+            color: #d6e8f3;
+            line-height: 1.7;
+        }
+
+        .career-pill {
+            display: inline-block;
+            background: #e5f8fc;
+            color: #087b9c;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .career-hero .career-pill {
+            background: #d9f5ff;
+        }
+
+        .career-button {
+            display: inline-block;
+            background: #172c50;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            margin-top: 12px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .career-hero .career-button {
+            background: white;
+            color: #172c50;
+            font-weight: bold;
+        }
+
+        .career-button:hover {
+            opacity: 0.85;
+        }
+
+        .career-section {
+            margin-top: 35px;
+        }
+
+        .career-muted {
+            color: #637087;
+            line-height: 1.6;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .career-tile {
+            background: white;
+            border: 1px solid #e4eaf2;
+            border-radius: 14px;
+            padding: 23px;
+            box-shadow: 0 8px 24px #1423460c;
+        }
+
+        /* Clickable module cards */
+        .career-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .career-card-link:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px #14234620;
+            border-color: #087b9c;
+        }
+
+        .career-card-link:focus-visible {
+            outline: 3px solid #087b9c;
+            outline-offset: 4px;
+        }
+
+        .career-tile h3 {
+            margin: 10px 0;
+            color: #172c50;
+        }
+
+        .career-icon {
+            font-size: 30px;
+        }
+
+        .career-open {
+            display: block;
+            margin-top: 15px;
+            color: #087b9c;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .career-checklist {
+            margin-top: 30px;
+        }
+
+        .career-task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 5px;
+            border-bottom: 1px solid #edf0f5;
+            cursor: pointer;
+        }
+
+        .career-task input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .career-progress {
+            height: 9px;
+            background: #e8edf3;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .career-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #087b9c;
+            transition: width 0.3s ease;
+        }
+
+        .career-footer {
+            text-align: center;
+            color: #637087;
+            padding: 25px 0;
+        }
+
+        @media (max-width: 600px) {
+            .career-page {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .career-hero {
+                padding: 28px 22px;
+            }
+
+            .career-tile {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">LIFE<span>HUB.</span></a>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="education.html">Education</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="career.html">Career</a>
+    </nav>
+
+    <a class="nav-button" href="login.html">Login</a>
+</header>
+
+<main class="career-page">
+
+    <section class="career-hero">
+        <span class="career-pill">CAREER GROWTH HUB</span>
+
+        <h1>Build skills. Explore opportunities.</h1>
+
+        <p>
+            Prepare for internships, entry-level roles and your future career.
+            Develop technical skills, build projects and improve your interview confidence.
+        </p>
+
+        <a class="career-button" href="#career-resources">
+            Explore Resources
+        </a>
+    </section>
+
+    <section class="career-section" id="career-resources">
+
+        <h2>Career Resources</h2>
+
+        <p class="career-muted">
+            Practical starting points for your career journey.
+        </p>
+
+        <div class="career-grid">
+
+            <!-- 1. Career Roadmap -->
+            <a class="career-tile career-card-link"
+               href="career-roadmap.html">
+
+                <div class="career-icon">🧭</div>
+                <h3>Career Roadmap</h3>
+
+                <p class="career-muted">
+                    Choose a target role, identify required skills and create
+                    a weekly learning plan.
+                </p>
+
+                <span class="career-pill">Planning</span>
+                <span class="career-open">Open Module →</span>
+            </a>
+
+            <!-- 2. Resume Builder -->
+            <a class="career-tile career-card-link"
+               href="resume-builder.html">
+
+                <div class="career-icon">📄</div>
+                <h3>Resume Preparation</h3>
+
+                <p class="career-muted">
+                    Prepare a clear resume with education, projects, skills
+                    and contact details.
+                </p>
+
+                <span class="career-pill">Resume</span>
+                <span class="career-open">Open Module →</span>
+            </a>
+
+            <!-- 3. Interview Practice -->
+            <a class="career-tile career-card-link"
+               href="interview-practice.html">
+
+                <div class="career-icon">🎤</div>
+                <h3>Interview Practice</h3>
+
+                <p class="career-muted">
+                    Practice introducing yourself, explaining projects and
+                    answering technical questions.
+                </p>
+
+                <span class="career-pill">Interview</span>
+                <span class="career-open">Open Module →</span>
+            </a>
+
+            <!-- 4. Technical Skills -->
+            <a class="career-tile career-card-link"
+               href="technical-skills.html">
+
+                <div class="career-icon">💻</div>
+                <h3>Technical Skills</h3>
+
+                <p class="career-muted">
+                    Build projects in programming, electronics, web
+                    development and data tools.
+                </p>
+
+                <span class="career-pill">Learning</span>
+                <span class="career-open">Open Module →</span>
+            </a>
+
+            <!-- 5. Internship Search -->
+            <a class="career-tile career-card-link"
+               href="internship-search.html">
+
+                <div class="career-icon">🤝</div>
+                <h3>Internship Search</h3>
+
+                <p class="career-muted">
+                    Check official company career pages and trusted college
+                    placement channels. Verify eligibility and fees.
+                </p>
+
+                <span class="career-pill">Opportunities</span>
+                <span class="career-open">Open Module →</span>
+            </a>
+
+            <!-- 6. Project Portfolio -->
+            <a class="career-tile career-card-link"
+               href="project-portfolio.html">
+
+                <div class="career-icon">🗂️</div>
+                <h3>Project Portfolio</h3>
+
+                <p class="career-muted">
+                    Document project goals, architecture, tools used,
+                    screenshots and results.
+                </p>
+
+                <span class="career-pill">Portfolio</span>
+                <span class="career-open">Open Module →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Career Checklist -->
+    <section class="career-tile career-checklist">
+
+        <h2>My Career Checklist</h2>
+
+        <p class="career-muted">
+            Track your career preparation. Your progress is saved
+            in this browser.
+        </p>
+
+        <div class="career-progress">
+            <div class="career-progress-fill"
+                 id="careerProgressFill">
+            </div>
+        </div>
+
+        <p id="careerProgressText" class="career-muted">
+            0 of 5 tasks completed
+        </p>
+
+        <div id="careerChecklist"></div>
+
+        <button type="button"
+                class="career-button"
+                id="careerResetButton">
+            Reset Checklist
+        </button>
+
+        <p id="careerMessage"
+           class="career-muted"
+           aria-live="polite"></p>
+
+    </section>
+
+    <footer class="career-footer">
+        LIFEHUB Career Growth Hub
+    </footer>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tasks = [
+        "Write a one-page resume",
+        "Add two projects to my portfolio",
+        "Practice a 60-second self introduction",
+        "Choose one technical skill to improve",
+        "Review internship requirements"
+    ];
+
+    const storageKey = "lifehubCareerChecklist";
+
+    const checklist = document.getElementById("careerChecklist");
+    const progressFill = document.getElementById("careerProgressFill");
+    const progressText = document.getElementById("careerProgressText");
+    const resetButton = document.getElementById("careerResetButton");
+    const message = document.getElementById("careerMessage");
+
+    let savedTasks = {};
+
+    function loadTasks() {
+        try {
+            const stored = localStorage.getItem(storageKey);
+            const parsed = stored ? JSON.parse(stored) : {};
+
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                savedTasks = parsed;
+            } else {
+                savedTasks = {};
+            }
+
+        } catch (error) {
+            savedTasks = {};
+            message.textContent = "Could not read saved progress.";
+        }
+    }
+
+    function saveTasks() {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(savedTasks));
+            message.textContent = "Progress saved successfully.";
+        } catch (error) {
+            message.textContent = "Unable to save progress in this browser.";
+        }
+    }
+
+    function updateProgress() {
+        const completed = tasks.filter(
+            (_, index) => savedTasks[index] === true
+        ).length;
+
+        const percentage = (completed / tasks.length) * 100;
+
+        progressFill.style.width = percentage + "%";
+
+        progressText.textContent =
+            completed + " of " + tasks.length + " tasks completed";
+    }
+
+    function renderChecklist() {
+        checklist.innerHTML = "";
+
+        tasks.forEach(function (task, index) {
+
+            const label = document.createElement("label");
+            label.className = "career-task";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = savedTasks[index] === true;
+
+            const text = document.createElement("span");
+            text.textContent = task;
+
+            checkbox.addEventListener("change", function () {
+                savedTasks[index] = checkbox.checked;
+                saveTasks();
+                updateProgress();
+            });
+
+            label.appendChild(checkbox);
+            label.appendChild(text);
+            checklist.appendChild(label);
+        });
+
+        updateProgress();
+    }
+
+    resetButton.addEventListener("click", function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to reset your career checklist?"
+        );
+
+        if (!confirmed) return;
+
+        savedTasks = {};
+
+        try {
+            localStorage.removeItem(storageKey);
+            message.textContent = "Checklist has been reset.";
+        } catch (error) {
+            message.textContent = "Could not reset saved progress.";
+        }
+
+        renderChecklist();
+    });
+
+    loadTasks();
+    renderChecklist();
+
+});
+</script>
+
+</body>
+</html>

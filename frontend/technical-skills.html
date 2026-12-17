@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEHUB | Technical Skills</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.skills-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+.skills-hero {
+    padding: 35px;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#172554,#4338ca);
+    color: white;
+    margin-bottom: 25px;
+}
+.skills-hero h1 { margin-top: 0; }
+.skills-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.stat-card,.skill-card,.add-panel {
+    background: var(--card-bg,#fff);
+    border: 1px solid var(--border-color,#ddd);
+    border-radius: 12px;
+    padding: 20px;
+}
+.stat-card h2 { margin: 5px 0; }
+.add-panel { margin-bottom: 25px; }
+.skills-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+}
+.skills-form input,.skills-form select,
+.skill-card select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.skills-form button,.skill-card button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #4338ca;
+    color: white;
+    font-weight: bold;
+}
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 16px;
+}
+.skill-card h3 { margin-top: 0; }
+.skill-card p { color: var(--text-muted,#777); }
+.progress-track {
+    height: 9px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+.progress-fill {
+    height: 100%;
+    background: #16a34a;
+    width: 0%;
+}
+.skill-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.skill-actions button.delete {
+    background: #dc2626;
+}
+.filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+.filter-row select {
+    padding: 10px;
+    border-radius: 8px;
+}
+.empty-state {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+}
+#message { margin-top: 12px; }
+@media(max-width:600px) {
+    .skills-page { padding: 12px; }
+    .skills-hero { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="dashboard.html">LIFEHUB</a>
+        <a href="career.html">Career Hub</a>
+    </nav>
+</header>
+
+<main class="skills-page">
+
+<section class="skills-hero">
+    <h1>Technical Skills Tracker</h1>
+    <p>Build your technical knowledge, track your learning and improve your skills.</p>
+</section>
+
+<section class="skills-stats">
+    <div class="stat-card">
+        <p>Total Skills</p>
+        <h2 id="totalSkills">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>Skills Completed</p>
+        <h2 id="completedSkills">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>Learning</p>
+        <h2 id="learningSkills">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>Overall Progress</p>
+        <h2 id="overallProgress">0%</h2>
+    </div>
+</section>
+
+<section class="add-panel">
+    <h2>Add a Technical Skill</h2>
+
+    <form id="skillForm" class="skills-form">
+        <input id="skillName" type="text"
+            placeholder="Skill name (e.g. Python)" required>
+
+        <select id="skillCategory" required>
+            <option value="">Select Category</option>
+            <option>Programming</option>
+            <option>Web Development</option>
+            <option>Electronics</option>
+            <option>Embedded Systems</option>
+            <option>IoT</option>
+            <option>Database</option>
+            <option>Tools & Software</option>
+            <option>Other</option>
+        </select>
+
+        <select id="skillLevel">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <button type="submit">+ Add Skill</button>
+    </form>
+    <p id="message" role="status"></p>
+</section>
+
+<h2>My Technical Skills</h2>
+
+<div class="filter-row">
+    <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option>Programming</option>
+        <option>Web Development</option>
+        <option>Electronics</option>
+        <option>Embedded Systems</option>
+        <option>IoT</option>
+        <option>Database</option>
+        <option>Tools & Software</option>
+        <option>Other</option>
+    </select>
+
+    <select id="statusFilter">
+        <option value="All">All Status</option>
+        <option value="Learning">Learning</option>
+        <option value="Completed">Completed</option>
+    </select>
+</div>
+
+<div id="skillsList" class="skills-grid"></div>
+
+</main>
+
+<script>
+const STORAGE_KEY = "lifehubTechnicalSkills";
+
+const defaultSkills = [
+    {name:"HTML",category:"Web Development",level:"Beginner",progress:100},
+    {name:"CSS",category:"Web Development",level:"Beginner",progress:60},
+    {name:"JavaScript",category:"Programming",level:"Beginner",progress:40},
+    {name:"Python",category:"Programming",level:"Beginner",progress:30},
+    {name:"C Programming",category:"Programming",level:"Intermediate",progress:50},
+    {name:"Arduino",category:"Embedded Systems",level:"Beginner",progress:20},
+    {name:"ESP32",category:"IoT",level:"Beginner",progress:20},
+    {name:"KiCad",category:"Tools & Software",level:"Beginner",progress:10}
+];
+
+let skills;
+
+try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    skills = saved ? JSON.parse(saved) : defaultSkills;
+    if (!Array.isArray(skills)) skills = defaultSkills;
+} catch {
+    skills = defaultSkills;
+}
+
+const skillForm = document.getElementById("skillForm");
+const skillsList = document.getElementById("skillsList");
+const categoryFilter = document.getElementById("categoryFilter");
+const statusFilter = document.getElementById("statusFilter");
+
+function saveSkills() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(skills));
+}
+
+function renderSkills() {
+    const category = categoryFilter.value;
+    const status = statusFilter.value;
+
+    const completed = skills.filter(s => s.progress >= 100).length;
+    const learning = skills.length - completed;
+
+    const totalProgress = skills.length
+        ? Math.round(skills.reduce((sum,s) => sum + s.progress,0) / skills.length)
+        : 0;
+
+    document.getElementById("totalSkills").textContent = skills.length;
+    document.getElementById("completedSkills").textContent = completed;
+    document.getElementById("learningSkills").textContent = learning;
+    document.getElementById("overallProgress").textContent = totalProgress + "%";
+
+    const filtered = skills
+        .map((skill,index) => ({...skill,index}))
+        .filter(s => category === "All" || s.category === category)
+        .filter(s => status === "All" ||
+            (status === "Completed" ? s.progress >= 100 : s.progress < 100));
+
+    if (!filtered.length) {
+        skillsList.innerHTML = '<div class="empty-state">No skills found. Add a new skill to get started.</div>';
+        return;
+    }
+
+    skillsList.innerHTML = filtered.map(skill => `
+        <article class="skill-card">
+            <h3>${escapeHTML(skill.name)}</h3>
+            <p>${escapeHTML(skill.category)}</p>
+
+            <label>Proficiency Level</label>
+            <select onchange="updateLevel(${skill.index},this.value)">
+                ${["Beginner","Intermediate","Advanced"].map(level =>
+                    `<option ${skill.level === level ? "selected" : ""}>${level}</option>`
+                ).join("")}
+            </select>
+
+            <p>Learning Progress: ${skill.progress}%</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width:${skill.progress}%"></div>
+            </div>
+
+            <label>Update Progress</label>
+            <select onchange="updateProgress(${skill.index},this.value)">
+                <option value="0" ${skill.progress===0?"selected":""}>Not Started (0%)</option>
+                <option value="25" ${skill.progress===25?"selected":""}>25%</option>
+                <option value="50" ${skill.progress===50?"selected":""}>50%</option>
+                <option value="75" ${skill.progress===75?"selected":""}>75%</option>
+                <option value="100" ${skill.progress===100?"selected":""}>Completed (100%)</option>
+            </select>
+
+            <div class="skill-actions">
+                <button onclick="markComplete(${skill.index})">Mark Complete</button>
+                <button class="delete" onclick="deleteSkill(${skill.index})">Delete</button>
+            </div>
+        </article>
+    `).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+skillForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("skillName").value.trim();
+    const category = document.getElementById("skillCategory").value;
+    const level = document.getElementById("skillLevel").value;
+
+    if (!name || !category) return;
+
+    if (skills.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+        document.getElementById("message").textContent = "This skill already exists.";
+        return;
+    }
+
+    skills.push({name,category,level,progress:0});
+    saveSkills();
+    skillForm.reset();
+
+    document.getElementById("message").textContent = "Skill added successfully!";
+    renderSkills();
+});
+
+function updateLevel(index,level) {
+    skills[index].level = level;
+    saveSkills();
+    renderSkills();
+}
+
+function updateProgress(index,value) {
+    skills[index].progress = Number(value);
+    saveSkills();
+    renderSkills();
+}
+
+function markComplete(index) {
+    skills[index].progress = 100;
+    saveSkills();
+    renderSkills();
+}
+
+function deleteSkill(index) {
+    if (!confirm("Are you sure you want to delete this skill?")) return;
+    skills.splice(index,1);
+    saveSkills();
+    renderSkills();
+}
+
+categoryFilter.addEventListener("change",renderSkills);
+statusFilter.addEventListener("change",renderSkills);
+
+renderSkills();
+</script>
+
+</body>
+</html>

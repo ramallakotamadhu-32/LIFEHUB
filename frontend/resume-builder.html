@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEHUB | Resume Builder</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+.resume-page{max-width:1250px;margin:35px auto;padding:0 20px}
+.resume-hero{background:linear-gradient(120deg,#10172a,#176b91);color:white;padding:35px;border-radius:18px;margin-bottom:25px}
+.resume-hero p{color:#d6e8f3}
+.resume-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.resume-card{background:white;border:1px solid #e4eaf2;border-radius:14px;padding:23px;box-shadow:0 6px 20px #1423460c}
+.resume-card h2{color:#172c50;margin-top:0}
+.resume-card h3{color:#176b91;border-bottom:1px solid #e4eaf2;padding-bottom:8px}
+.resume-input{width:100%;padding:11px;border:1px solid #ccd6e2;border-radius:8px;margin:7px 0 15px;font:inherit}
+.resume-input:focus{outline:2px solid #8bd7eb;border-color:#087b9c}
+textarea.resume-input{resize:vertical;min-height:75px}
+.resume-label{font-weight:600;color:#34435a}
+.resume-button{padding:11px 17px;background:#172c50;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px 5px 5px 0}
+.resume-button:hover{opacity:.85}
+.resume-button.secondary{background:#087b9c}
+.resume-section{margin-top:25px}
+.resume-preview{background:white;color:#263247;padding:30px;min-height:600px;border:1px solid #dce3ec;border-radius:10px}
+.preview-header{text-align:center;border-bottom:2px solid #176b91;padding-bottom:18px}
+.preview-header h1{margin:0;color:#172c50;font-size:28px}
+.preview-header p{margin:6px 0;color:#637087;overflow-wrap:anywhere}
+.preview-section{margin-top:22px;overflow-wrap:anywhere}
+.preview-section h3{color:#176b91;border-bottom:1px solid #dce3ec;padding-bottom:6px;text-transform:uppercase;font-size:14px}
+.preview-section p{line-height:1.6;white-space:pre-wrap}
+.preview-section ul{padding-left:20px}
+.preview-section li{margin-bottom:7px;overflow-wrap:anywhere}
+.resume-hint{color:#637087;font-size:13px;line-height:1.5}
+@media(max-width:850px){.resume-layout{grid-template-columns:1fr}}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:white!important}
+.navbar,.resume-hero,.resume-form,.resume-actions,.resume-hint{display:none!important}
+.resume-page{margin:0;padding:0;max-width:none}
+.resume-layout{display:block}
+.resume-preview{border:0;padding:0;min-height:0;box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<a class="logo" href="index.html">LIFE<span>HUB.</span></a>
+<nav>
+<a href="dashboard.html">Dashboard</a>
+<a href="education.html">Education</a>
+<a href="career.html">Career</a>
+</nav>
+<a class="nav-button" href="login.html">Login</a>
+</header>
+
+<main class="resume-page">
+
+<section class="resume-hero">
+<p>CAREER DEVELOPMENT / RESUME BUILDER</p>
+<h1>Create Your Professional Resume</h1>
+<p>Enter your details and build a clean, professional resume. Preview it instantly and save it as a PDF.</p>
+</section>
+
+<div class="resume-layout">
+
+<!-- FORM -->
+<section class="resume-card resume-form">
+
+<h2>Resume Details</h2>
+<p class="resume-hint">Fill in the details below. Your preview updates automatically.</p>
+
+<h3>Personal Information</h3>
+
+<label class="resume-label" for="fullName">Full Name</label>
+<input class="resume-input" id="fullName" placeholder="Enter your full name">
+
+<label class="resume-label" for="jobTitle">Professional Title</label>
+<input class="resume-input" id="jobTitle" placeholder="Example: Electronics Engineer">
+
+<label class="resume-label" for="email">Email Address</label>
+<input class="resume-input" id="email" type="email" placeholder="your@email.com">
+
+<label class="resume-label" for="phone">Phone Number</label>
+<input class="resume-input" id="phone" type="tel" placeholder="Your phone number">
+
+<label class="resume-label" for="location">Location</label>
+<input class="resume-input" id="location" placeholder="City, State">
+
+<label class="resume-label" for="linkedin">LinkedIn URL</label>
+<input class="resume-input" id="linkedin" type="url" placeholder="https://linkedin.com/in/username">
+
+<label class="resume-label" for="summary">Professional Summary</label>
+<textarea class="resume-input" id="summary" placeholder="Write a short introduction about your education, interests and career goals."></textarea>
+
+<h3>Education</h3>
+
+<label class="resume-label" for="degree">Degree / Qualification</label>
+<input class="resume-input" id="degree" placeholder="Example: B.Tech in ECE">
+
+<label class="resume-label" for="college">College / Institution</label>
+<input class="resume-input" id="college" placeholder="College name">
+
+<label class="resume-label" for="studyYears">Study Period</label>
+<input class="resume-input" id="studyYears" placeholder="Example: 2024 - 2028">
+
+<label class="resume-label" for="grade">CGPA / Percentage (optional)</label>
+<input class="resume-input" id="grade" placeholder="Example: 8.2 CGPA">
+
+<h3>Technical Skills</h3>
+
+<label class="resume-label" for="skills">Skills</label>
+<textarea class="resume-input" id="skills" placeholder="Python, C, HTML, CSS, JavaScript, ESP32"></textarea>
+<p class="resume-hint">Separate each skill with a comma.</p>
+
+<h3>Projects</h3>
+
+<label class="resume-label" for="projects">Project Details</label>
+<textarea class="resume-input" id="projects" placeholder="Project Name - Description and technologies used.&#10;Example: Smart Home Automation - Built using ESP32 and sensors."></textarea>
+
+<h3>Experience / Internships</h3>
+
+<label class="resume-label" for="experience">Experience Details</label>
+<textarea class="resume-input" id="experience" placeholder="Mention your internship, role, organization and responsibilities. If you are a fresher, you can leave this blank."></textarea>
+
+<h3>Certifications</h3>
+
+<label class="resume-label" for="certifications">Certifications</label>
+<textarea class="resume-input" id="certifications" placeholder="Enter your completed certifications."></textarea>
+
+<div class="resume-actions">
+<button class="resume-button secondary" type="button" id="saveResume">Save Resume</button>
+<button class="resume-button" type="button" id="downloadResume">Print / Save PDF</button>
+<button class="resume-button" type="button" id="clearResume">Clear Form</button>
+</div>
+
+<p class="resume-hint" id="resumeMessage" aria-live="polite"></p>
+
+</section>
+
+<!-- LIVE PREVIEW -->
+<section class="resume-card">
+
+<h2>Live Resume Preview</h2>
+<p class="resume-hint">Your resume will appear here as you enter your details.</p>
+
+<div class="resume-preview" id="resumePreview">
+
+<div class="preview-header">
+<h1 id="previewName">Your Name</h1>
+<p id="previewTitle">Professional Title</p>
+<p id="previewContact">Email | Phone | Location</p>
+<p id="previewLinkedIn"></p>
+</div>
+
+<section class="preview-section">
+<h3>Professional Summary</h3>
+<p id="previewSummary">Your professional summary will appear here.</p>
+</section>
+
+<section class="preview-section">
+<h3>Education</h3>
+<p id="previewEducation">Your education details will appear here.</p>
+</section>
+
+<section class="preview-section">
+<h3>Technical Skills</h3>
+<ul id="previewSkills"><li>Your skills will appear here.</li></ul>
+</section>
+
+<section class="preview-section">
+<h3>Projects</h3>
+<p id="previewProjects">Your project details will appear here.</p>
+</section>
+
+<section class="preview-section">
+<h3>Experience / Internships</h3>
+<p id="previewExperience">Your experience details will appear here.</p>
+</section>
+
+<section class="preview-section">
+<h3>Certifications</h3>
+<p id="previewCertifications">Your certifications will appear here.</p>
+</section>
+
+</div>
+</section>
+
+</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+const fields=[
+"fullName","jobTitle","email","phone","location","linkedin",
+"summary","degree","college","studyYears","grade",
+"skills","projects","experience","certifications"
+];
+
+const storageKey="lifehubResumeData";
+
+const message=document.getElementById("resumeMessage");
+
+function value(id){
+return document.getElementById(id).value.trim();
+}
+
+function display(id,text,fallback){
+document.getElementById(id).textContent=text||fallback;
+}
+
+function updatePreview(){
+
+display("previewName",value("fullName"),"Your Name");
+display("previewTitle",value("jobTitle"),"Professional Title");
+
+const contact=[
+value("email"),
+value("phone"),
+value("location")
+].filter(Boolean);
+
+display("previewContact",contact.join(" | "),"Email | Phone | Location");
+
+const linkedin=value("linkedin");
+const linkedinElement=document.getElementById("previewLinkedIn");
+
+if(linkedin){
+linkedinElement.textContent=linkedin;
+linkedinElement.style.display="block";
+}else{
+linkedinElement.textContent="";
+linkedinElement.style.display="none";
+}
+
+display("previewSummary",value("summary"),"Your professional summary will appear here.");
+
+const education=[
+value("degree"),
+value("college"),
+value("studyYears"),
+value("grade")
+].filter(Boolean);
+
+display("previewEducation",education.join("\n"),"Your education details will appear here.");
+
+const skills=value("skills")
+.split(",")
+.map(item=>item.trim())
+.filter(Boolean);
+
+const skillsList=document.getElementById("previewSkills");
+skillsList.innerHTML="";
+
+if(skills.length){
+skills.forEach(skill=>{
+const li=document.createElement("li");
+li.textContent=skill;
+skillsList.appendChild(li);
+});
+}else{
+const li=document.createElement("li");
+li.textContent="Your skills will appear here.";
+skillsList.appendChild(li);
+}
+
+display("previewProjects",value("projects"),"Your project details will appear here.");
+display("previewExperience",value("experience"),"Your experience details will appear here.");
+display("previewCertifications",value("certifications"),"Your certifications will appear here.");
+
+}
+
+function getFormData(){
+const data={};
+
+fields.forEach(id=>{
+data[id]=value(id);
+});
+
+return data;
+}
+
+function saveResume(){
+
+try{
+localStorage.setItem(storageKey,JSON.stringify(getFormData()));
+message.textContent="Resume saved successfully in this browser.";
+}catch(error){
+message.textContent="Unable to save resume. Browser storage may be unavailable.";
+}
+
+}
+
+function loadResume(){
+
+try{
+const saved=localStorage.getItem(storageKey);
+
+if(!saved)return;
+
+const data=JSON.parse(saved);
+
+if(!data||typeof data!=="object"||Array.isArray(data))return;
+
+fields.forEach(id=>{
+if(typeof data[id]==="string"){
+document.getElementById(id).value=data[id];
+}
+});
+
+}catch(error){
+message.textContent="Could not load saved resume details.";
+}
+
+}
+
+fields.forEach(id=>{
+document.getElementById(id).addEventListener("input",updatePreview);
+});
+
+document.getElementById("saveResume").addEventListener("click",saveResume);
+
+document.getElementById("downloadResume").addEventListener("click",function(){
+updatePreview();
+window.print();
+});
+
+document.getElementById("clearResume").addEventListener("click",function(){
+
+if(!confirm("Are you sure you want to clear all resume details?")){
+return;
+}
+
+fields.forEach(id=>{
+document.getElementById(id).value="";
+});
+
+try{
+localStorage.removeItem(storageKey);
+message.textContent="Resume details cleared.";
+}catch(error){
+message.textContent="Could not clear saved resume.";
+}
+
+updatePreview();
+
+});
+
+loadResume();
+updatePreview();
+
+});
+</script>
+
+</body>
+</html>

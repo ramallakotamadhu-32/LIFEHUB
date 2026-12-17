@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEHUB - Online Courses</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { color: #38bdf8; }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .back {
+            background: #2563eb;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .hero p { color: #a9b8ce; margin-top: 10px; }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: auto;
+            padding-bottom: 50px;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .course {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #293c59;
+        }
+
+        .icon { font-size: 40px; margin-bottom: 15px; }
+
+        .course h3 { margin-bottom: 12px; }
+
+        .course p {
+            color: #a9b8ce;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #0284c7; }
+
+        button:disabled { background: #16805d; }
+
+        .enrolled {
+            margin-top: 40px;
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .enrolled h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        #enrolledList {
+            color: #a9b8ce;
+            line-height: 2;
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #111c32;
+            color: #9caec5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>LIFEHUB EDUCATION</h2>
+    <a class="back" href="education.html">Back</a>
+</header>
+
+<section class="hero">
+    <h1>📚 Online Courses</h1>
+    <p>Learn new skills and improve your future with LIFEHUB.</p>
+</section>
+
+<main class="container">
+
+    <div class="courses">
+
+        <div class="course">
+            <div class="icon">💻</div>
+            <h3>Python Programming</h3>
+            <p>Learn Python basics, variables, loops, functions and projects.</p>
+            <button onclick="enrollCourse('Python Programming', this)">Enroll Now</button>
+        </div>
+
+        <div class="course">
+            <div class="icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Learn HTML, CSS and JavaScript to create modern websites.</p>
+            <button onclick="enrollCourse('Web Development', this)">Enroll Now</button>
+        </div>
+
+        <div class="course">
+            <div class="icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Understand AI, machine learning and intelligent applications.</p>
+            <button onclick="enrollCourse('Artificial Intelligence', this)">Enroll Now</button>
+        </div>
+
+        <div class="course">
+            <div class="icon">🔌</div>
+            <h3>Internet of Things</h3>
+            <p>Learn sensors, ESP32, Arduino and IoT communication.</p>
+            <button onclick="enrollCourse('Internet of Things', this)">Enroll Now</button>
+        </div>
+
+        <div class="course">
+            <div class="icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p>Learn data handling, analysis and visualization basics.</p>
+            <button onclick="enrollCourse('Data Analytics', this)">Enroll Now</button>
+        </div>
+
+        <div class="course">
+            <div class="icon">🔐</div>
+            <h3>Cyber Security Basics</h3>
+            <p>Learn online safety and digital protection concepts.</p>
+            <button onclick="enrollCourse('Cyber Security Basics', this)">Enroll Now</button>
+        </div>
+
+    </div>
+
+    <section class="enrolled">
+        <h2>My Enrolled Courses</h2>
+        <ul id="enrolledList"></ul>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 LIFEHUB Education. All Rights Reserved.
+</footer>
+
+<script src="courses.js"></script>
+
+</body>
+</html>

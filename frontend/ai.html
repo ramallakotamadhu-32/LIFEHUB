@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LIFEHUB | AI Assistant</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Markdown formatting -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3f6fb;
+}
+
+.page {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10172a, #176b91);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    margin: 10px 0;
+}
+
+.chat-panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.chat-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5eaf0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.status {
+    color: #16834b;
+    font-size: 13px;
+}
+
+.chat-box {
+    height: 500px;
+    overflow-y: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.message {
+    max-width: 88%;
+    padding: 15px 18px;
+    border-radius: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    align-self: flex-end;
+    background: #176b91;
+    color: white;
+    border-bottom-right-radius: 3px;
+    white-space: pre-wrap;
+}
+
+.assistant {
+    align-self: flex-start;
+    background: #edf2f7;
+    color: #172033;
+    border-bottom-left-radius: 3px;
+}
+
+.assistant p {
+    margin: 7px 0 12px;
+}
+
+.assistant h1,
+.assistant h2,
+.assistant h3 {
+    margin: 16px 0 9px;
+    line-height: 1.4;
+}
+
+.assistant h1 {
+    font-size: 23px;
+}
+
+.assistant h2 {
+    font-size: 21px;
+}
+
+.assistant h3 {
+    font-size: 18px;
+}
+
+.assistant strong {
+    font-weight: 700;
+    color: #102c4c;
+}
+
+.assistant ul,
+.assistant ol {
+    padding-left: 26px;
+    margin: 10px 0 15px;
+}
+
+.assistant li {
+    margin: 6px 0;
+}
+
+.assistant pre {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0;
+    line-height: 1.6;
+}
+
+.assistant pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.assistant code {
+    background: #dce5ef;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.assistant blockquote {
+    border-left: 4px solid #176b91;
+    margin: 12px 0;
+    padding: 8px 14px;
+    background: #e2eaf3;
+}
+
+.assistant a {
+    color: #087bba;
+    text-decoration: underline;
+}
+
+.assistant hr {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
+    margin: 16px 0;
+}
+
+.welcome {
+    color: #64748b;
+    text-align: center;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.input-area {
+    padding: 18px;
+    border-top: 1px solid #e5eaf0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+#messageInput {
+    flex: 1;
+    min-height: 55px;
+    max-height: 130px;
+    resize: vertical;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font: inherit;
+}
+
+#sendButton {
+    background: #176b91;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 15px 22px;
+    cursor: pointer;
+}
+
+#sendButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#clearButton {
+    background: #edf2f7;
+    color: #334155;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+.note {
+    color: #64748b;
+    font-size: 13px;
+    padding: 0 18px 16px;
+}
+
+@media(max-width:600px) {
+    .message {
+        max-width: 96%;
+    }
+
+    .chat-box {
+        height: 430px;
+        padding: 13px;
+    }
+
+    .input-area {
+        padding: 12px;
+    }
+
+    #sendButton {
+        padding: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a class="logo" href="index.html">
+        LIFE<span>HUB.</span>
+    </a>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="education.html">Education</a>
+    </nav>
+
+    <a class="nav-button" href="login.html">Login</a>
+
+</header>
+
+<main class="page">
+
+    <section class="hero">
+        <span>⚡ LIFEHUB AI</span>
+
+        <h1>Your Personal AI Assistant</h1>
+
+        <p>
+            Ask questions, learn new topics, develop projects
+            and improve your skills.
+        </p>
+    </section>
+
+    <section class="chat-panel">
+
+        <div class="chat-header">
+
+            <div>
+                <h2 style="margin:0">AI Chat Assistant</h2>
+
+                <small class="status" id="connectionStatus">
+                    ● Checking connection...
+                </small>
+            </div>
+
+            <button id="clearButton">
+                Clear Chat
+            </button>
+
+        </div>
+
+        <div class="chat-box" id="chatBox">
+
+            <div class="welcome" id="welcome">
+                <h2>👋 Welcome to LIFEHUB AI!</h2>
+
+                <p>How can I help you today?</p>
+
+                <p>
+                    Try asking: Explain Python in simple English.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="input-area">
+
+            <textarea
+                id="messageInput"
+                placeholder="Ask anything..."
+                rows="2"
+            ></textarea>
+
+            <button id="sendButton">
+                Send ➤
+            </button>
+
+        </div>
+
+        <p class="note">
+            AI responses may occasionally be incorrect.
+            Verify important information.
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+
+const API = "http://127.0.0.1:5000";
+
+const chatBox = document.getElementById("chatBox");
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const clearButton = document.getElementById("clearButton");
+const connectionStatus = document.getElementById("connectionStatus");
+
+let messages = [];
+let isSending = false;
+
+
+// FORMAT MARKDOWN
+function formatMessage(content) {
+
+    // Handle escaped line breaks and Markdown characters
+    let cleaned = content
+        .replace(/\\\r?\n/g, "\n")
+        .replace(/\\([*_\-#`])/g, "$1")
+        .replace(/\\([0-9]+\.)/g, "$1")
+        .replace(/^\s*\\\s*$/gm, "")
+        .replace(/\r\n/g, "\n");
+
+    // Use Marked and DOMPurify when available
+    if (typeof marked !== "undefined" &&
+        typeof DOMPurify !== "undefined") {
+
+        const html = marked.parse(cleaned, {
+            gfm: true,
+            breaks: true
+        });
+
+        return DOMPurify.sanitize(html, {
+            USE_PROFILES: { html: true }
+        });
+    }
+
+    // Safe fallback: display plain text
+    const safe = cleaned.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+    return safe.replace(/\n/g, "<br>");
+}
+
+
+// ADD MESSAGE
+function addMessage(role, content) {
+
+    const welcome = document.getElementById("welcome");
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+    const message = document.createElement("div");
+
+    message.className =
+        "message " + (role === "user" ? "user" : "assistant");
+
+    if (role === "assistant") {
+        message.innerHTML = formatMessage(content);
+    } else {
+        message.textContent = content;
+    }
+
+    chatBox.appendChild(message);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+
+// CHECK BACKEND
+async function checkConnection() {
+
+    try {
+
+        const response = await fetch(API + "/api/health");
+
+        if (!response.ok) {
+            throw new Error("Backend unavailable");
+        }
+
+        connectionStatus.textContent = "● Backend connected";
+        connectionStatus.style.color = "#16834b";
+
+    } catch (error) {
+
+        connectionStatus.textContent = "● Backend disconnected";
+        connectionStatus.style.color = "#dc2626";
+
+    }
+}
+
+
+// SEND MESSAGE
+async function sendMessage() {
+
+    const text = messageInput.value.trim();
+
+    if (!text || isSending) {
+        return;
+    }
+
+    isSending = true;
+    sendButton.disabled = true;
+
+    addMessage("user", text);
+
+    messages.push({
+        role: "user",
+        content: text
+    });
+
+    messageInput.value = "";
+
+    const loading = document.createElement("div");
+
+    loading.className = "message assistant";
+    loading.textContent = "LIFEHUB AI is thinking...";
+
+    chatBox.appendChild(loading);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+
+        const response = await fetch(API + "/api/ai/chat", {
+
+            method: "POST",
+
+            credentials: "include",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                messages: messages
+            })
+
+        });
+
+        const data = await response.json();
+
+        loading.remove();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "AI request failed."
+            );
+
+        }
+
+        const reply = data.reply || "No response received.";
+
+        messages.push({
+            role: "assistant",
+            content: reply
+        });
+
+        addMessage("assistant", reply);
+
+    } catch (error) {
+
+        loading.remove();
+
+        messages.pop();
+
+        addMessage(
+            "assistant",
+            "Sorry! " + error.message +
+            "\n\nPlease check that the backend is running and you are logged in."
+        );
+
+    } finally {
+
+        isSending = false;
+        sendButton.disabled = false;
+        messageInput.focus();
+
+    }
+}
+
+
+// SEND BUTTON
+sendButton.addEventListener("click", sendMessage);
+
+
+// ENTER KEY
+messageInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+});
+
+
+// CLEAR CHAT
+clearButton.addEventListener("click", function() {
+
+    messages = [];
+
+    chatBox.innerHTML = `
+        <div class="welcome" id="welcome">
+            <h2>👋 Welcome to LIFEHUB AI!</h2>
+            <p>How can I help you today?</p>
+            <p>Try asking: Explain Python in simple English.</p>
+        </div>
+    `;
+
+});
+
+
+// START
+checkConnection();
+
+</script>
+
+</body>
+</html>

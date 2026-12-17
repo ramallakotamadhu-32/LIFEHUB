@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIFEHUB | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263a59;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        #logoutBtn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        #logoutBtn:hover {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 span {
+            color: #38bdf8;
+        }
+
+        .welcome p {
+            color: #aab8cc;
+            font-size: 16px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #14213a;
+            border: 1px solid #263a59;
+            border-radius: 13px;
+            padding: 28px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+            background: #192b49;
+        }
+
+        .emoji {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #b6c3d5;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        #statusMessage {
+            margin-top: 25px;
+            color: #4ade80;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            margin-top: 50px;
+            border-top: 1px solid #263a59;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">LIFEHUB</div>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Welcome, <span id="userName">User</span>!</h1>
+            <p>Your all-in-one digital services platform.</p>
+        </section>
+
+        <h2 class="section-title">Explore Your Services</h2>
+
+        <section class="grid">
+
+            <a href="education.html" class="card">
+                <div class="emoji">🎓</div>
+                <h3>Education</h3>
+                <p>Learn new skills, access notes, courses and examinations.</p>
+            </a>
+
+            <a href="shopping.html" class="card">
+                <div class="emoji">🛒</div>
+                <h3>Shopping</h3>
+                <p>Explore products, manage your cart and view orders.</p>
+            </a>
+
+            <a href="career.html" class="card">
+                <div class="emoji">💼</div>
+                <h3>Career & Jobs</h3>
+                <p>Discover jobs, internships and career opportunities.</p>
+            </a>
+
+            <a href="ai.html" class="card">
+                <div class="emoji">🤖</div>
+                <h3>AI Assistant</h3>
+                <p>Use AI tools, chatbot and document summarization.</p>
+            </a>
+
+            <a href="finance.html" class="card">
+                <div class="emoji">💰</div>
+                <h3>Finance</h3>
+                <p>Track expenses, manage budgets and view reports.</p>
+            </a>
+
+            <a href="services.html" class="card">
+                <div class="emoji">🛠️</div>
+                <h3>Services</h3>
+                <p>Discover services and manage your bookings.</p>
+            </a>
+
+        </section>
+
+        <p id="statusMessage">Checking your account...</p>
+
+    </main>
+
+    <footer>
+        © 2026 LIFEHUB. All Rights Reserved.
+    </footer>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

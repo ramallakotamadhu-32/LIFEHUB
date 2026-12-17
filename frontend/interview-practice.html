@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Practice | LIFEHUB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#20263a;font-family:Arial,sans-serif}
+.container{max-width:1050px;margin:35px auto;padding:20px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.header a{color:#5146d8;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#28216e,#6255df);color:white;padding:30px;border-radius:18px;margin:22px 0}
+.hero h1{margin:0 0 10px}
+.panel{background:white;padding:25px;border-radius:15px;margin:20px 0;box-shadow:0 5px 20px #1725540d}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid #d9dced;background:#fff;padding:11px 17px;border-radius:9px;cursor:pointer;font-weight:bold}
+.tab.active{background:#5146d8;color:white;border-color:#5146d8}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #d6d9e5;border-radius:8px;font-size:15px;background:white}
+button{border:0;border-radius:9px;padding:12px 19px;background:#5146d8;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#e9eaff;color:#4238ba}
+.options{display:grid;gap:11px;margin:20px 0}
+.option{padding:14px;border:1px solid #dce0eb;border-radius:9px;cursor:pointer;background:white}
+.option:hover{border-color:#5146d8}
+.option.selected{border:2px solid #5146d8;background:#f1f0ff}
+.option.correct{border:2px solid #15945b;background:#eafaf2}
+.option.wrong{border:2px solid #d94b4b;background:#fff0f0}
+.feedback{padding:15px;border-radius:9px;margin:15px 0;background:#f0f2ff;line-height:1.6}
+.progress-bg{height:9px;background:#e8eaf2;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{height:100%;background:#5146d8;width:0%;transition:.3s}
+.muted{color:#6b7280;line-height:1.6}
+.hidden{display:none!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{font-size:30px;font-weight:bold;color:#5146d8}
+.notice{background:#fff7df;padding:13px;border-radius:9px;color:#765b15;line-height:1.5}
+#message{margin:14px 0;line-height:1.5}
+@media(max-width:600px){.container{padding:12px}.panel{padding:18px}.hero{padding:23px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+    <h2>⚡ LIFEHUB</h2>
+    <a href="career.html">← Back to Career Hub</a>
+</header>
+
+<section class="hero">
+    <h1>Interview Practice</h1>
+    <p>Prepare for interviews, improve your knowledge and practise with AI.</p>
+</section>
+
+<section class="panel">
+    <h2>Choose Your Practice Mode</h2>
+    <div class="tabs">
+        <button class="tab active" id="readyTab" onclick="showMode('ready')">Ready-made Topics</button>
+        <button class="tab" id="customTab" onclick="showMode('custom')">My Own Topic + AI</button>
+    </div>
+
+    <div id="readyMode">
+        <p class="muted">Choose a category to start a practice interview.</p>
+        <label for="category">Interview Category</label>
+        <select id="category">
+            <option value="HR">HR Interview</option>
+            <option value="Programming">Programming</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Electronics">Electronics / ECE</option>
+            <option value="IoT">Internet of Things (IoT)</option>
+        </select>
+        <div class="actions">
+            <button onclick="startReadyInterview()">Start Practice</button>
+        </div>
+    </div>
+
+    <div id="customMode" class="hidden">
+        <p class="muted">Enter any subject or technical topic. LIFEHUB AI will create interview questions for you.</p>
+
+        <label for="topic">Your Interview Topic</label>
+        <input id="topic" type="text" maxlength="100"
+               placeholder="Example: Node.js, 8086 Microprocessor, Python, IoT">
+
+        <label for="difficulty">Difficulty Level</label>
+        <select id="difficulty">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <label for="questionCount">Number of Questions</label>
+        <select id="questionCount">
+            <option value="5">5 Questions</option>
+            <option value="10">10 Questions</option>
+            <option value="15">15 Questions</option>
+        </select>
+
+        <div class="notice">
+            AI interview requires you to log in to LIFEHUB first. Your API key stays on the server.
+        </div>
+
+        <div class="actions">
+            <button id="startAIButton" onclick="startAIInterview()">Generate AI Interview</button>
+        </div>
+    </div>
+</section>
+
+<section id="quizPanel" class="panel hidden">
+    <div class="header">
+        <h2 id="quizTitle">Interview Questions</h2>
+        <strong id="questionNumber">Question 1</strong>
+    </div>
+
+    <div class="progress-bg">
+        <div class="progress" id="progressBar"></div>
+    </div>
+
+    <h3 id="questionText"></h3>
+    <div class="options" id="options"></div>
+
+    <div id="feedback" class="feedback hidden"></div>
+
+    <div class="actions">
+        <button id="submitButton" onclick="submitAnswer()" disabled>Submit Answer</button>
+        <button id="nextButton" onclick="nextQuestion()" class="hidden">Next Question →</button>
+    </div>
+</section>
+
+<section id="resultPanel" class="panel hidden">
+    <h2>Interview Completed!</h2>
+    <p class="muted">Here is your practice result.</p>
+    <div class="stat" id="finalScore">0 / 5</div>
+    <p id="resultMessage"></p>
+    <div class="actions">
+        <button onclick="restartInterview()">Try Again</button>
+        <button class="secondary" onclick="backToSetup()">Choose Another Topic</button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Your Practice Statistics</h2>
+    <p>Interviews completed: <strong id="completedCount">0</strong></p>
+    <p>Correct answers: <strong id="correctCount">0</strong></p>
+</section>
+
+</div>
+
+<script>
+const questionBank = {
+    "HR": [
+        {q:"Tell me about yourself. What is the best approach?",o:["Give a short professional introduction","Talk only about family","Avoid mentioning skills","Give unrelated details"],a:0,e:"A good introduction includes your education, skills, interests and goals."},
+        {q:"What is teamwork?",o:["Working alone","Working together toward a common goal","Avoiding responsibility","Competing with everyone"],a:1,e:"Teamwork means cooperating and sharing responsibilities."},
+        {q:"What is a strength?",o:["A positive ability or quality","A weakness","A problem","An excuse"],a:0,e:"A strength is a positive skill or quality you can demonstrate."},
+        {q:"How should you handle feedback?",o:["Ignore it","Argue immediately","Listen and learn from it","Blame others"],a:2,e:"Constructive feedback helps you improve."},
+        {q:"Why should you prepare before an interview?",o:["To avoid learning","To understand the role and explain your skills","To memorize every sentence","To avoid questions"],a:1,e:"Preparation helps you communicate clearly and confidently."}
+    ],
+    "Programming": [
+        {q:"What is a variable?",o:["A storage location for data","A programming error","A loop","A computer screen"],a:0,e:"A variable stores a value that a program can use."},
+        {q:"What is a loop?",o:["A type of monitor","A way to repeat instructions","A database","A programming language"],a:1,e:"Loops repeat a block of code while a condition is satisfied."},
+        {q:"What does a function do?",o:["Stores only images","Groups reusable instructions","Deletes the operating system","Turns off a computer"],a:1,e:"A function is a reusable block of code."},
+        {q:"What is an array?",o:["A collection of elements","A network cable","A keyboard","An operating system"],a:0,e:"An array stores multiple elements in an ordered collection."},
+        {q:"What is debugging?",o:["Writing a report","Finding and fixing errors","Installing a printer","Creating a password"],a:1,e:"Debugging is the process of finding and fixing program errors."}
+    ],
+    "Web Development": [
+        {q:"What is HTML used for?",o:["Structuring web pages","Managing databases only","Running a server","Editing videos"],a:0,e:"HTML defines the structure and content of a web page."},
+        {q:"What is CSS used for?",o:["Styling web pages","Storing passwords","Sending emails","Compiling Python"],a:0,e:"CSS controls the appearance and layout of web pages."},
+        {q:"What is JavaScript used for?",o:["Adding interactivity to web pages","Creating only images","Replacing HTML completely","Managing computer hardware"],a:0,e:"JavaScript adds behaviour and interactivity to websites."},
+        {q:"What does HTTP stand for?",o:["Hypertext Transfer Protocol","High Text Transfer Program","Home Tool Transfer Process","Hyperlink Text Technical Program"],a:0,e:"HTTP is the protocol used to transfer web resources."},
+        {q:"What is responsive design?",o:["A page that adapts to different screen sizes","A page with only text","A page without CSS","A page that works only on desktops"],a:0,e:"Responsive design helps websites work across mobile, tablet and desktop screens."}
+    ],
+    "Electronics": [
+        {q:"What is the unit of electric current?",o:["Volt","Ampere","Ohm","Watt"],a:1,e:"Electric current is measured in amperes."},
+        {q:"What does a resistor do?",o:["Opposes current flow","Stores program code","Generates software","Measures time"],a:0,e:"A resistor limits or controls current in a circuit."},
+        {q:"What is a diode?",o:["A semiconductor device","A mechanical switch only","A battery type","A programming language"],a:0,e:"A diode allows current mainly in one direction."},
+        {q:"Which device is used to amplify signals?",o:["Transistor","Resistor","Fuse","Connector"],a:0,e:"Transistors can amplify or switch electronic signals."},
+        {q:"What is the unit of resistance?",o:["Ampere","Volt","Ohm","Hertz"],a:2,e:"Resistance is measured in ohms."}
+    ],
+    "IoT": [
+        {q:"What does IoT stand for?",o:["Internet of Things","Input of Technology","Internal Online Transfer","Internet of Tools"],a:0,e:"IoT means Internet of Things."},
+        {q:"What is a sensor?",o:["A device that detects physical conditions","A type of website","A programming loop","A display cable"],a:0,e:"Sensors detect conditions such as temperature, light or motion."},
+        {q:"What is MQTT?",o:["A lightweight messaging protocol","A programming language","A sensor type","A computer processor"],a:0,e:"MQTT is a lightweight publish-subscribe messaging protocol."},
+        {q:"What is an actuator?",o:["A device that performs physical action","A database","A web browser","A programming variable"],a:0,e:"An actuator converts a control signal into physical action."},
+        {q:"Which board is commonly used in IoT projects?",o:["ESP32","Only a keyboard","Printer paper","Monitor"],a:0,e:"ESP32 is widely used for IoT projects because it supports wireless connectivity."}
+    ]
+};
+
+let mode = "ready";
+let questions = [];
+let current = 0;
+let score = 0;
+let selected = null;
+let answered = false;
+let customTopic = "";
+let customDifficulty = "Beginner";
+let customTotal = 5;
+let aiLoading = false;
+
+function showMode(value) {
+    mode = value;
+    document.getElementById("readyMode").classList.toggle("hidden", value !== "ready");
+    document.getElementById("customMode").classList.toggle("hidden", value !== "custom");
+    document.getElementById("readyTab").classList.toggle("active", value === "ready");
+    document.getElementById("customTab").classList.toggle("active", value === "custom");
+    document.getElementById("quizPanel").classList.add("hidden");
+    document.getElementById("resultPanel").classList.add("hidden");
+}
+
+function startReadyInterview() {
+    const category = document.getElementById("category").value;
+    questions = questionBank[category];
+    current = 0;
+    score = 0;
+    document.getElementById("quizTitle").textContent = category + " Interview";
+    document.getElementById("resultPanel").classList.add("hidden");
+    document.getElementById("quizPanel").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    selected = null;
+    answered = false;
+    const q = questions[current];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${current + 1} of ${questions.length}`;
+    document.getElementById("progressBar").style.width =
+        ((current) / questions.length * 100) + "%";
+    document.getElementById("questionText").textContent = q.q;
+    document.getElementById("feedback").classList.add("hidden");
+    document.getElementById("nextButton").classList.add("hidden");
+    document.getElementById("submitButton").classList.remove("hidden");
+    document.getElementById("submitButton").disabled = true;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const item = document.createElement("div");
+        item.className = "option";
+        item.textContent = String.fromCharCode(65 + index) + ". " + option;
+        item.addEventListener("click", () => selectOption(index, item));
+        options.appendChild(item);
+    });
+}
+
+function selectOption(index, element) {
+    if (answered) return;
+    selected = index;
+    document.querySelectorAll(".option").forEach(el => el.classList.remove("selected"));
+    element.classList.add("selected");
+    document.getElementById("submitButton").disabled = false;
+}
+
+function submitAnswer() {
+    if (selected === null || answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const correct = selected === q.a;
+    if (correct) score++;
+
+    document.querySelectorAll(".option").forEach((el, index) => {
+        el.style.cursor = "default";
+        if (index === q.a) el.classList.add("correct");
+        if (index === selected && !correct) el.classList.add("wrong");
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.classList.remove("hidden");
+    feedback.textContent =
+        (correct ? "Correct! " : "Not quite. ") +
+        "Correct answer: " + q.o[q.a] + ". Explanation: " + q.e;
+
+    document.getElementById("submitButton").classList.add("hidden");
+    document.getElementById("nextButton").classList.remove("hidden");
+    document.getElementById("nextButton").textContent =
+        current === questions.length - 1 ? "View Results" : "Next Question →";
+}
+
+function nextQuestion() {
+    if (!answered) return;
+    current++;
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    document.getElementById("quizPanel").classList.add("hidden");
+    document.getElementById("resultPanel").classList.remove("hidden");
+    document.getElementById("finalScore").textContent =
+        score + " / " + questions.length;
+
+    const percentage = Math.round(score / questions.length * 100);
+    document.getElementById("resultMessage").textContent =
+        percentage >= 80 ? "Excellent work! Keep practising." :
+        percentage >= 50 ? "Good effort! Review the explanations and try again." :
+        "Keep learning. Practice will help you improve.";
+
+    saveStats(score);
+}
+
+function saveStats(correct) {
+    const stats = JSON.parse(localStorage.getItem("lifehubInterviewStats") || '{"completed":0,"correct":0}');
+    stats.completed++;
+    stats.correct += correct;
+    localStorage.setItem("lifehubInterviewStats", JSON.stringify(stats));
+    loadStats();
+}
+
+function loadStats() {
+    const stats = JSON.parse(localStorage.getItem("lifehubInterviewStats") || '{"completed":0,"correct":0}');
+    document.getElementById("completedCount").textContent = stats.completed;
+    document.getElementById("correctCount").textContent = stats.correct;
+}
+
+function restartInterview() {
+    if (mode === "ready") {
+        startReadyInterview();
+    } else {
+        current = 0;
+        score = 0;
+        generateAIQuestion();
+    }
+}
+
+function backToSetup() {
+    document.getElementById("quizPanel").classList.add("hidden");
+    document.getElementById("resultPanel").classList.add("hidden");
+}
+
+function extractJSON(textValue) {
+    let cleaned = textValue.trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    const first = cleaned.indexOf("{");
+    const last = cleaned.lastIndexOf("}");
+    if (first < 0 || last < first) throw new Error("AI did not return valid question data.");
+    return JSON.parse(cleaned.slice(first, last + 1));
+}
+
+async function startAIInterview() {
+    const topic = document.getElementById("topic").value.trim();
+    if (!topic) {
+        alert("Please enter your interview topic.");
+        return;
+    }
+
+    customTopic = topic;
+    customDifficulty = document.getElementById("difficulty").value;
+    customTotal = Number(document.getElementById("questionCount").value);
+    current = 0;
+    score = 0;
+
+    document.getElementById("quizTitle").textContent = "AI Interview: " + customTopic;
+    document.getElementById("resultPanel").classList.add("hidden");
+    document.getElementById("quizPanel").classList.remove("hidden");
+
+    await generateAIQuestion();
+}
+
+async function generateAIQuestion() {
+    if (aiLoading) return;
+    aiLoading = true;
+
+    const startButton = document.getElementById("startAIButton");
+    startButton.disabled = true;
+    startButton.textContent = "Generating...";
+
+    document.getElementById("quizPanel").classList.remove("hidden");
+    document.getElementById("questionText").textContent = "LIFEHUB AI is preparing your question...";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("feedback").classList.add("hidden");
+    document.getElementById("submitButton").classList.add("hidden");
+    document.getElementById("nextButton").classList.add("hidden");
+
+    const systemPrompt = `You are a professional, age-appropriate interview question generator.
+Return ONLY one valid JSON object. Do not use markdown or code fences.
+Required format:
+{"question":"Question text","options":["Option A","Option B","Option C","Option D"],"correct_index":0,"explanation":"Clear explanation"}
+The options array must contain exactly four strings.
+correct_index must be an integer from 0 to 3.
+Create educational questions. Do not ask for private personal information.`;
+
+    const userPrompt = `Create interview question ${current + 1} of ${customTotal}.
+Topic: ${customTopic}
+Difficulty: ${customDifficulty}
+Make this question different from basic repeated definitions where possible.
+Return the required JSON only.`;
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/ai/chat", {
+            method: "POST",
+            credentials: "include",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                messages: [
+                    {role: "system", content: systemPrompt},
+                    {role: "user", content: userPrompt}
+                ]
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || data.error || (response.status === 401
+                ? "Please log in to LIFEHUB first."
+                : "AI service could not generate a question."));
+        }
+
+        const q = extractJSON(data.reply);
+
+        if (
+            typeof q.question !== "string" ||
+            !Array.isArray(q.options) ||
+            q.options.length !== 4 ||
+            !Number.isInteger(q.correct_index) ||
+            q.correct_index < 0 ||
+            q.correct_index > 3
+        ) {
+            throw new Error("AI returned an incomplete question. Please try again.");
+        }
+
+        questions[current] = {
+            q: q.question,
+            o: q.options,
+            a: q.correct_index,
+            e: q.explanation || "Review the correct answer and its concept."
+        };
+
+        displayAIQuestion();
+    } catch (error) {
+        document.getElementById("questionText").textContent = "Unable to generate a question.";
+        const feedback = document.getElementById("feedback");
+        feedback.classList.remove("hidden");
+        feedback.textContent = error.message;
+        document.getElementById("nextButton").classList.add("hidden");
+    } finally {
+        aiLoading = false;
+        startButton.disabled = false;
+        startButton.textContent = "Generate AI Interview";
+    }
+}
+
+function displayAIQuestion() {
+    selected = null;
+    answered = false;
+
+    const q = questions[current];
+    document.getElementById("questionNumber").textContent =
+        `Question ${current + 1} of ${customTotal}`;
+    document.getElementById("progressBar").style.width =
+        (current / customTotal * 100) + "%";
+    document.getElementById("questionText").textContent = q.q;
+    document.getElementById("feedback").classList.add("hidden");
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const item = document.createElement("div");
+        item.className = "option";
+        item.textContent = String.fromCharCode(65 + index) + ". " + option;
+        item.addEventListener("click", () => selectOption(index, item));
+        options.appendChild(item);
+    });
+
+    document.getElementById("submitButton").classList.remove("hidden");
+    document.getElementById("submitButton").disabled = true;
+    document.getElementById("nextButton").classList.add("hidden");
+}
+
+function nextAIQuestion() {
+    if (!answered) return;
+    current++;
+    if (current >= customTotal) {
+        showResults();
+    } else {
+        generateAIQuestion();
+    }
+}
+
+// Use the same Next button for both practice modes.
+const originalNextQuestion = nextQuestion;
+nextQuestion = function() {
+    if (mode === "custom") {
+        nextAIQuestion();
+    } else {
+        originalNextQuestion();
+    }
+};
+
+loadStats();
+</script>
+</body>
+</html>

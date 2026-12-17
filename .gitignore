@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.vscode/
+.DS_Store
+
+database/*.db
+database/*.sqlite*
+uploads/*
+lifehub/
+.env.example
+.git-backup/
